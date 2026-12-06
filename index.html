@@ -70,11 +70,12 @@ details.adv{margin:10px 0;border:1px solid var(--line);border-radius:12px;paddin
 .ic .pend{position:absolute;right:-4px;top:-4px;font-size:11px;background:#fff6d8;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
 .item .m{flex:1;min-width:0}
 .item .m b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .m span{font-size:12px;color:var(--sub)}
-.item .s{font-weight:800;font-size:16px;text-align:right}
+.item .m span,.item .m>span{font-size:12px;color:var(--sub)}
+.item .m>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .s{font-weight:800;font-size:17px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.15}
 .item .s small{display:block;font-size:11px;color:var(--sub);font-weight:500}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--bg);color:var(--sub);margin-right:4px;vertical-align:1px}
-.tag.t{background:var(--bl2);color:var(--bl)}.tag.pr{background:var(--g2);color:var(--g)}
+.tag.t{background:var(--bl2);color:var(--bl)}.tag.pr{background:var(--g2);color:var(--g)}.tag.l{background:#fdf3dd;color:#a9761a}.tag.tt{font-weight:800;letter-spacing:.2px}
 .hw{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .hw:first-of-type{border-top:0}
 .hw input{width:20px;height:20px;margin-top:2px;accent-color:var(--g)}
@@ -461,7 +462,7 @@ vidNote:'사진·영상은 폰에 먼저 저장되고, 와이파이에 연결되
 kind:'구분',tour:'투어',event:'대회명',course:'골프장',holes:'홀',finished:'끝까지 침',
 score:'스코어',par:'파',putts:'퍼팅',girH:'GIR (온그린 홀)',fwHit:'페어웨이 적중',fwH:'페어웨이 홀',threeP:'3퍼팅',
 birdies:'버디',bogeys:'보기',doubles:'더블보기 이상',p3:'Par3 평균',p4:'Par4 평균',p5:'Par5 평균',place:'순위',field:'참가 인원',
-link:'결과 링크 (BlueGolf 등)',openLink:'결과 보기',other:'기타',incomplete:'미완주',
+link:'결과 링크 (BlueGolf 등)',openLink:'결과 보기',other:'기타',tourAny:'선택 안 함',incomplete:'미완주',
 coachN:'선생님',focus:'레슨 주제',focusPh:'예: 백스윙 템포, 벙커샷',feedback:'선생님 피드백',fbPh:'고칠 점, 핵심 포인트',
 homework:'숙제 (다음 레슨까지)',addHw:'+ 숙제 추가',hwPh:'드릴 / 내용',hwTg:'목표 (예: 매일 퍼팅 50개)',
 before:'레슨 전 스윙',after:'레슨 후 스윙',ba:'스윙 전후 비교',more:'기타 사진·영상',
@@ -547,7 +548,7 @@ vidNote:'Photos and videos are saved on the phone first and upload to Drive auto
 kind:'Type',tour:'Tour',event:'Event',course:'Course',holes:'Holes',finished:'Finished all holes',
 score:'Score',par:'Par',putts:'Putts',girH:'Greens in regulation (GIR)',fwHit:'Fairways hit',fwH:'Fairways possible',threeP:'3-putts',
 birdies:'Birdies',bogeys:'Bogeys',doubles:'Double bogey or worse',p3:'Par 3 avg',p4:'Par 4 avg',p5:'Par 5 avg',place:'Place',field:'Players in your division',
-link:'Results link (BlueGolf etc.)',openLink:'Results',other:'Other',incomplete:'Incomplete',
+link:'Results link (BlueGolf etc.)',openLink:'Results',other:'Other',tourAny:'Not set',incomplete:'Incomplete',
 coachN:'Coach',focus:'Lesson focus',focusPh:'e.g. backswing tempo, bunker shots',feedback:'Coach feedback',fbPh:'Fixes, key points',
 homework:'Homework (until next lesson)',addHw:'+ Add homework',hwPh:'Drill / task',hwTg:'Target (e.g. 50 putts daily)',
 before:'Swing before',after:'Swing after',ba:'Before / after',more:'Other photos & videos',
@@ -643,12 +644,33 @@ reflectBtn:'📅 Apply as next week\'s practice plan',reflectDone:'Added {n} day
 const CATS=['driver','wood','iron','wedge','chip','bunker','putt'];
 const CC={driver:'#1f7a4d',wood:'#3f9b64',iron:'#2bb5a0',wedge:'#86b93a',chip:'#c9a52a',bunker:'#df8a3a',putt:'#5b70d8',mental:'#8a5bd8',course:'#3a8fc7'};
 const FEEL=['😫','😕','🙂','😀','🔥'];
-const TOURS=['SCPGA','FCG'];
-/* 투어 저장값은 언어와 무관: 'SCPGA' | 'FCG' | 'other' | (직접 쓴 이름, 예: U.S. Kids). 예전 '기타'/'Other' 값도 'other'로 읽음 */
-function normTour(v){const s0=String(v==null?'':v).trim();if(!s0)return '';const hit=TOURS.find(x=>x.toLowerCase()===s0.toLowerCase());if(hit)return hit;if(/^(기타|other|others|기타 투어)$/i.test(s0))return 'other';return s0}
+/* 토너먼트 분류 7개: AJGA · CJG · FCG · SCPGA · SDJGA · US KIDS · 기타 */
+const TOURS=['AJGA','CJG','FCG','SCPGA','SDJGA','US KIDS'];
+const TOUR_COL={AJGA:'#6b4fc8',CJG:'#b4601f',FCG:'#1f6fb2',SCPGA:'#2b7f57',SDJGA:'#a83c86','US KIDS':'#0f8d8d',other:'#8a8f8a'};
+/* 투어 저장값은 언어와 무관: 'AJGA'|'CJG'|'FCG'|'SCPGA'|'SDJGA'|'US KIDS'|'other'|(직접 쓴 이름). 예전 '기타'/'Other'/'U.S. Kids' 값도 같은 분류로 읽음 */
+const TOUR_ALIAS=[[/^(uskids|uskidsgolf|uskg|uskidsgolffoundation)$/,'US KIDS'],[/^(ajga|americanjuniorgolf|americanjuniorgolfassociation)$/,'AJGA'],[/^(cjg|californiajuniorgolf|californiajuniorgolfassociation)$/,'CJG'],[/^(fcg|futurechampionsgolf)$/,'FCG'],[/^(scpga|scpgajt|southerncaliforniapga)$/,'SCPGA'],[/^(sdjga|sandiegojuniorgolf|sandiegojuniorgolfassociation)$/,'SDJGA']];
+/* 제목·메모에 붙은 투어 표시([FCG], U.S. Kids Golf …)를 찾는 규칙 */
+const TOUR_HINT=[[/\bajga\b|american junior golf/i,'AJGA'],[/\bcjg\b|california junior golf/i,'CJG'],[/\bfcg\b|future champions golf/i,'FCG'],[/\bscpga\b|southern california pga/i,'SCPGA'],[/\bsdjga\b|san diego junior golf/i,'SDJGA'],[/\bu\.?\s?s\.?\s?kids\b|\bus kids\b|\buskids/i,'US KIDS']];
+const TOUR_PREFIX=/^(?:ajga|american junior golf(?: association)?|cjg|california junior golf(?: association)?|fcg|future champions golf|scpga(?:\s*jt)?|southern california pga(?:\s*jt)?|sdjga|san diego junior golf(?: association)?|u\.?\s?s\.?\s?kids(?:\s*golf)?|us kids(?:\s*golf)?|uskidsgolf)\b[\s:–—\-|@·]*/i;
+function tourKey(v){return String(v==null?'':v).trim().toLowerCase().replace(/[.\-_]/g,'').replace(/\s+/g,'')}
+function normTour(v){
+  const s0=String(v==null?'':v).trim();if(!s0)return '';
+  const k=tourKey(s0);
+  for(const a of TOUR_ALIAS)if(a[0].test(k))return a[1];
+  const hit=TOURS.find(x=>tourKey(x)===k);if(hit)return hit;
+  if(/^(기타|기타투어|other|others|none)$/.test(k))return 'other';
+  return s0}
 function tourLabel(v){const n=normTour(v);return n==='other'?t('other'):n}
+/* 글(제목·골프장·메모)에서 투어를 알아내기 — 못 찾으면 '' */
+function tourOf(v){const s=String(v==null?'':v);if(!s)return '';for(const h of TOUR_HINT)if(h[0].test(s))return h[1];return ''}
+/* 투어 배지 (색은 투어마다 고정) */
+function tourTag(v){const n=normTour(v);if(!n||n==='other')return '';const c=TOUR_COL[n]||TOUR_COL.other;
+  return `<span class="tag tt" style="background:${c}1f;color:${c}">${esc(tourLabel(n))}</span>`}
+/* 라운드에 보여줄 대회 이름: 제목에 붙은 투어 표시([FCG] 등)를 떼고 같은 기준으로 보여줌 */
+function roundName(r){if(!r)return '';if((r.kind||'')!=='tournament')return String(r.event||r.course||'');
+  const c=cleanEv({title:r.event||'',course:r.course||'',tour:r.tour||''});return String(c.title||r.event||c.course||'')}
 function tourSelect(cur){const n=normTour(cur),opts=[...TOURS];if(n&&n!=='other'&&opts.indexOf(n)<0)opts.push(n);opts.push('other');
-  return `<select class="in" name="tour">${opts.map(x=>`<option value="${esc(x)}" ${n===x||(!n&&x===opts[0])?'selected':''}>${esc(x==='other'?t('other'):x)}</option>`).join('')}</select>`}
+  return `<select class="in" name="tour"><option value="" ${!n?'selected':''}>${t('tourAny')}</option>${opts.map(x=>`<option value="${esc(x==='other'?'other':x)}" ${n===x?'selected':''}>${esc(x==='other'?t('other'):x)}</option>`).join('')}</select>`}
 const TYPES=['practice','rounds','lessons','config','events','quests'];
 const DEFAULT_CLUBS=['D','3W','5W','4H','5i','6i','7i','8i','9i','PW','50°','56°','60°','65°'];
 const RES=['fw','rough','bunker','green','fringe','ob','haz','holed'];
@@ -1091,7 +1113,7 @@ function weekReportBody(ws,we,cur){
   const a=ymd(ws),b=ymd(we);
   const rs=S.data.rounds.filter(r=>r.date>=a&&r.date<=b).sort((x,y)=>x.date.localeCompare(y.date));
   let h=`<div class="sec" style="margin-top:12px">🏌️ ${t('wrRounds')}</div>`;
-  h+=rs.length?rs.map(r=>`<div class="row between small" style="padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="openDetail('rounds','${r.id}')"><span style="min-width:0">${fmtS(pd(r.date))} · <span class="tag ${r.kind==='tournament'?'t':'pr'}">${r.kind==='tournament'?t('tournament'):t('pr')}</span> ${esc(r.event||r.course||'')}</span><b style="white-space:nowrap">${r.score!=null?r.score:'—'}${r.par&&r.score!=null?` (${r.score-r.par>0?'+':''}${r.score-r.par})`:''}${r.place&&PLACE_RE.test(String(r.place))?' · '+esc(r.place):''}</b></div>`).join(''):`<div class="small muted">${t('wrNoRound')}</div>`;
+  h+=rs.length?rs.map(r=>`<div class="row between small" style="padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="openDetail('rounds','${r.id}')"><span style="min-width:0">${fmtS(pd(r.date))} · <span class="tag ${r.kind==='tournament'?'t':'pr'}">${r.kind==='tournament'?t('tournament'):t('pr')}</span> ${esc(roundName(r))}</span><b style="white-space:nowrap">${r.score!=null?r.score:'—'}${r.par&&r.score!=null?` (${r.score-r.par>0?'+':''}${r.score-r.par})`:''}${r.place&&PLACE_RE.test(String(r.place))?' · '+esc(r.place):''}</b></div>`).join(''):`<div class="small muted">${t('wrNoRound')}</div>`;
   const hw=hwRate(a,b),cr=cpReport(a,b);
   h+=`<div class="sec">✅ ${t('wrHw')}</div>`;
   if(hw){h+=`<div class="small">${t('wrHwV',{d:hw.done,p:hw.plan,c:hw.pct})}</div><div class="track" style="margin-top:4px"><i style="width:${hw.pct}%;background:var(--g)"></i></div>`;
@@ -1375,16 +1397,28 @@ function rowHtml(type,r){
   const nm=refs(r).length;
   if(type==='practice'){
     const cats=(r.items||[]).filter(i=>+i.min>0).map(i=>t('c_'+i.cat)).join(' · ');
-    return `<div class="item" onclick="openDetail('practice','${r.id}')"><div class="ic p">🏌️${pendDot(type,r)}</div><div class="m"><b>${fmtD(r.date)}${r.location?' · '+esc(r.location):''}</b><span>${r.coach?'🎓 '+t('cpFrom')+(cats?' · ':''):''}${cats||(r.coach?'':'–')}${nm?' · 📎'+nm:''}</span></div><div class="s">${fmtMin(pMin(r))}${r.feel?`<small>${FEEL[r.feel-1]}</small>`:''}</div></div>`;
+    return `<div class="item" onclick="openDetail('practice','${r.id}')"><div class="m"><b><span class="tag pr">${t('practice')}</span>${fmtD(r.date)}${r.location?' · '+esc(r.location):''}${pendDot(type,r)}</b><span>${r.coach?'🎓 '+t('cpFrom')+(cats?' · ':''):''}${cats||(r.coach?'':'–')}${nm?' · 📎'+nm:''}</span></div><div class="s">${fmtMin(pMin(r))}${r.feel?`<small>${FEEL[r.feel-1]}</small>`:''}</div></div>`;
   }
   if(type==='rounds'){
-    const tp=r.score!=null&&r.par!=null?r.score-r.par:null;
-    const tag=r.kind==='tournament'?`<span class="tag t">${t('tournament')}</span>`:`<span class="tag pr">${t('pr')}</span>`;
-    const stats=[r.putts!=null?t('putts')+' '+r.putts:'',r.gir!=null?'GIR '+r.gir+'/'+r.holes:'',r.place?'#'+esc(r.place):''].filter(Boolean).join(' · ');
-    return `<div class="item" onclick="openDetail('rounds','${r.id}')"><div class="ic r">⛳${pendDot(type,r)}</div><div class="m"><b>${tag}${esc(r.event||r.course||'')}</b><span>${fmtD(r.date)} · ${r.holes}H${r.finished===false?' · '+t('incomplete'):''}${stats?' · '+stats:''}</span></div><div class="s">${r.score!=null?r.score:'–'}<small>${tp!=null?signed(tp,0):''}</small></div></div>`;
+    const tp=r.score!=null&&r.par!=null?r.score-r.par:null,hd=+r.holes||18;
+    const tag=r.kind==='tournament'?(tourTag(r.tour)||`<span class="tag t">${t('tournament')}</span>`):`<span class="tag pr">${t('pr')}</span>`;
+    const stats=[r.putts!=null?t('putts')+' '+r.putts:'',r.gir!=null?'GIR '+r.gir+'/'+hd:'',r.place?'#'+esc(r.place):''].filter(Boolean).join(' · ');
+    const sub=[fmtD(r.date),hd+'H'+(r.finished===false?' '+t('incomplete'):''),stats].filter(Boolean).join(' · ');
+    return `<div class="item" onclick="openDetail('rounds','${r.id}')"><div class="m"><b>${tag}${esc(roundName(r))}${pendDot(type,r)}</b><span>${sub}</span></div><div class="s">${r.score!=null?r.score:'–'}<small>${tp!=null?signed(tp,0):''}</small></div></div>`;
   }
-  const hw=r.homework||[],dn=hw.filter(h=>h.done).length;
-  return `<div class="item" onclick="openDetail('lessons','${r.id}')"><div class="ic l">🎓${pendDot(type,r)}</div><div class="m"><b>${esc(r.focus||t('lessons'))}</b><span>${fmtD(r.date)}${r.coach?' · '+esc(r.coach):''}${nm?' · 📎'+nm:''}</span></div><div class="s">${hw.length?dn+'/'+hw.length:''}<small>${hw.length?t('hwProgress'):''}</small></div></div>`;
+  const hw=r.homework||[],dn=hw.filter(h=>h.done).length,sum=lessonLine(r);
+  return `<div class="item" onclick="openDetail('lessons','${r.id}')"><div class="m"><b><span class="tag l">${t('lessons')}</span>${fmtD(r.date)}${r.coach?' · '+esc(r.coach):''}${pendDot(type,r)}</b><span>${sum?esc(sum):t('none')}${nm?' · 📎'+nm:''}</span></div><div class="s">${hw.length?dn+'/'+hw.length:''}<small>${hw.length?t('hwProgress'):''}</small></div></div>`;
+}
+/* 레슨 한 줄 요약: 레슨 주제 → 선생님 피드백 → 메모 → 숙제 → 코치 계획 */
+function lessonLine(r){
+  const one=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
+  const cut=(s,n)=>{s=one(s);return s.length>n?s.slice(0,n-1)+'…':s};
+  for(const v of [r.focus,r.feedback,r.notes]){const s=one(v);if(s)return cut(s,72)}
+  const hw=(r.homework||[]).map(h=>one(h&&h.text)).filter(Boolean);
+  if(hw.length)return cut(t('homework')+': '+hw.join(' · '),72);
+  const gl=((r.plan&&r.plan.goals)||[]).map(g=>one(L(g))).filter(Boolean);
+  if(gl.length)return cut(gl.join(' · '),72);
+  return '';
 }
 function listView(type,addKey){
   const l=S.data[type].slice().sort(byDateDesc);
@@ -1426,13 +1460,14 @@ function evGroupTotals(g){
   for(let i=rs.length-1;i>=0;i--){if(!place&&rs[i].place)place=rs[i].place;if(!field&&rs[i].field)field=rs[i].field;if(place&&field)break}
   return {n:rs.length,total,par,toPar,place,field};
 }
-function evGroupLabel(g){const ce=cleanEv({title:g.event,course:g.course,tour:g.tour});return (g.tour&&normTour(g.tour)!=='other'?tourLabel(g.tour)+' · ':'')+(ce.title||ce.course||t('evNoName'))}
+function evGroupLabel(g){const ce=cleanEv({title:g.event,course:g.course,tour:g.tour});return (g.tour&&normTour(g.tour)!=='other'?tourTag(g.tour):'')+esc(ce.title||ce.course||t('evNoName'))}
 function evGroupPlace(p){const s=String(p==null?'':p).trim();return /^\d+$/.test(s)?s+'위':s}
 function evGroupSummary(g){
   const x=evGroupTotals(g),d0=g.rs[0].date,d1=g.rs[g.rs.length-1].date,lab=evGroupLabel(g);
-  const course=g.course&&nrm(lab)!==nrm(g.course)?' · '+esc(g.course):'';
-  return `<div class="evgh"><div class="evgt"><b>${x.n>1?`<span class="tag t">${t('nRounds',{n:x.n})}</span>`:''}${esc(lab)}</b><span class="small muted">${d0===d1?fmtD(d0):fmtRange(d0,d1)}${course}</span></div>
-   <div class="evgs"><b>${x.total!=null?x.total+'타':'–'}</b><span class="${x.toPar!=null&&x.toPar<=0?'up':(x.toPar!=null?'down':'muted')}">${x.toPar!=null?signed(x.toPar,0):''}</span><span class="muted">${x.place?t('evGroupPlace',{p:esc(evGroupPlace(x.place))})+(x.field?' '+t('evGroupField',{n:x.field}):''):''}</span></div></div>`;
+  const ce=cleanEv({title:g.event,course:g.course,tour:g.tour});
+  const course=g.course&&nrm(ce.title)!==nrm(g.course)?' · '+esc(g.course):'';
+  return `<div class="evgh"><div class="evgt"><b>${x.n>1?`<span class="tag t">${t('nRounds',{n:x.n})}</span>`:''}${lab}</b><span class="small muted">${d0===d1?fmtD(d0):fmtRange(d0,d1)}${course}</span></div>
+   <div class="evgs"><b>${x.total!=null?x.total+(S.lang==='ko'?'타':''):'–'}</b><span class="${x.toPar!=null&&x.toPar<=0?'up':(x.toPar!=null?'down':'muted')}">${x.toPar!=null?signed(x.toPar,0):''}</span><span class="muted">${x.place?t('evGroupPlace',{p:esc(evGroupPlace(x.place))})+(x.field?' '+t('evGroupField',{n:x.field}):''):''}</span></div></div>`;
 }
 function evGroupCard(g){
   if(g.rs.length===1){const r=g.rs[0];
@@ -1446,7 +1481,7 @@ function roundFilterBar(){
   return `<section class="card"><div class="rfbar">
    <div><label for="rfQ">${t('srch')}</label><input class="in" id="rfQ" type="search" value="${esc(f.q)}" placeholder="${t('rfSearch')}" oninput="S.rf.q=this.value;drawRList()"></div>
    <div class="seg" style="margin:0">${[['',t('rfAll')],['practice',t('practiceRound')],['tournament',t('tournament')]].map(([v,l])=>`<button class="${f.kind===v?'on':''}" onclick="S.rf.kind='${v}';render()">${l}</button>`).join('')}</div>
-   <div class="row"><div class="fl"><label for="rfC">${t('course')}</label><select class="in" id="rfC" onchange="S.rf.course=this.value;drawRList()"><option value="">${t('rfCourseAll')}</option>${courses.map(x=>`<option ${f.course===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div></div>
+   <div class="row"><div class="fl"><label for="rfC">${t('course')}</label><select class="in" id="rfC" onchange="S.rf.course=this.value;drawRList()"><option value="">${t('rfCourseAll')}</option>${courses.map(x=>`<option ${f.course===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div class="fl"><label for="rfT">${t('tour')}</label><select class="in" id="rfT" onchange="S.rf.tour=this.value;drawRList()"><option value="">${t('rfTourAll')}</option>${[...TOURS,'other'].map(x=>`<option value="${x}" ${f.tour===x?'selected':''}>${esc(x==='other'?t('other'):x)}</option>`).join('')}</select></div></div>
    <div class="row"><div class="fl"><label for="rfF">${t('rfFrom')}</label><input class="in" id="rfF" type="date" value="${f.from}" onchange="S.rf.from=this.value;drawRList()"></div><div class="fl"><label for="rfTo">${t('rfTo')}</label><input class="in" id="rfTo" type="date" value="${f.to}" onchange="S.rf.to=this.value;drawRList()"></div></div>
   </div><div id="rCount" class="small muted" style="margin-bottom:4px"></div><div id="rList">${rListHtml()}</div></section>`;
 }
@@ -1637,7 +1672,7 @@ function openDetail(type,id){
     if((r.media||[]).length)b+=`<div class="sec">${t('media')}</div>${mediaGrid(r.media)}`;
   }else if(type==='rounds'){
     const tp=r.score!=null&&r.par!=null?r.score-r.par:null;
-    b+=`<div class="row" style="margin-bottom:10px">${r.kind==='tournament'?`<span class="tag t">${t('tournament')}</span>`:`<span class="tag pr">${t('practiceRound')}</span>`}<span class="small muted">${r.course?esc(r.course)+' · ':''}${r.holes}H${r.finished===false?' · '+t('incomplete'):''}</span></div>`;
+    b+=`<div class="row" style="margin-bottom:10px">${r.kind==='tournament'?`<span class="tag t">${t('tournament')}</span>`:`<span class="tag pr">${t('practiceRound')}</span>`}<span class="small muted">${r.course?esc(r.course)+' · ':''}${r.holes||18}H${r.finished===false?' · '+t('incomplete'):''}</span></div>`;
     b+=`<div class="kv"><div><b>${r.score!=null?r.score:'–'}</b><span>${t('score')}</span></div><div><b>${tp!=null?signed(tp,0):'–'}</b><span>${t('par')} ${r.par!=null?r.par:''}</span></div><div><b>${r.place?'#'+esc(r.place):'–'}</b><span>${t('place')}${r.field?' / '+r.field:''}</span></div></div>`;
     const chk=roundChecks(r);if(chk.length)b+=`<div class="warn dup" style="margin-bottom:8px"><b>${t('chkNeed')}</b><br>${chk.map(esc).join('<br>')}</div>`;
     const info=[[t('division'),r.division],[t('teeN'),r.tee],[t('yardsN'),r.yards!=null?r.yards+(S.lang==='ko'?'야드':' yd'):null]].filter(x=>x[1]);
@@ -1662,7 +1697,7 @@ function openDetail(type,id){
     if((r.media||[]).length)b+=`<div class="sec">${t('more')}</div>${mediaGrid(r.media)}`;
   }
   b+=`<div class="note">${t('by')}: ${t(r.by||'mom')}${isDirty(type,id)?' · ⏳ '+t('waitUp'):''}</div>`;
-  const title=type==='practice'?t('practice')+' · '+fmtD(r.date):type==='rounds'?(r.event||r.course||t('rounds'))+' · '+fmtD(r.date):(r.coach?r.coach+' · ':'')+fmtD(r.date);
+  const title=type==='practice'?t('practice')+' · '+fmtD(r.date):type==='rounds'?roundName(r)+' · '+fmtD(r.date):(r.coach?r.coach+' · ':'')+fmtD(r.date);
   if(S.role==='parent')b+=`<button class="ghost" style="margin-top:12px" onclick="openHistory('${type}','${id}')">${t('histBtn')}</button>`;
   openSheet(title,b,`${canDel(r)?`<button class="btn danger" onclick="delRec('${type}','${id}')">${t('del')}</button>`:''}<button class="btn" onclick="openForm('${type}','${id}')">${t('edit')}</button>`,'detail');
 }
@@ -1699,7 +1734,7 @@ function openForm(type,id,tpl){
     b+=`<div class="sec">${t('notes')}</div><textarea class="in" maxlength="4000" name="notes" placeholder="${t('notesPh')}">${esc(r&&r.notes||'')}</textarea>`;
     b+=mediaBlock('main',t('media'));
   }else if(type==='rounds'){
-    const k=r?r.kind:'practice',h=r?r.holes:18;
+    const k=r?r.kind:'practice',h=(r&&+r.holes)||18;
     b+=`<div class="seg"><label><input type="radio" name="kind" value="practice" ${k!=='tournament'?'checked':''} onchange="kindChg()"><span>${t('practiceRound')}</span></label><label><input type="radio" name="kind" value="tournament" ${k==='tournament'?'checked':''} onchange="kindChg()"><span>${t('tournament')}</span></label></div>`;
     b+=`<div id="tourBox" style="${k==='tournament'?'':'display:none'}"><div class="grid2">${fld(t('tour'),tourSelect(r&&r.tour))}${fld(t('event'),inp('event',r&&r.event,'list="evts"'))}</div>${datalist('evts',S.data.rounds.map(x=>x.event))}</div>`;
     b+=`<div class="grid2">${fld(t('date'),inp('date',r?r.date:today(),'type="date"'))}${fld(t('course'),inp('course',r&&r.course,'list="crs" onchange="applyCoursePars(this.value)"'))}</div>${datalist('crs',S.data.rounds.map(x=>x.course))}`;
@@ -1722,6 +1757,7 @@ function openForm(type,id,tpl){
   }else{
     const lastCoach=(S.data.lessons.slice().sort(byDateDesc)[0]||{}).coach;
     b+=`<div class="grid2">${fld(t('date'),inp('date',r?r.date:today(),'type="date"'))}${fld(t('coachN'),inp('coach',r?r.coach:lastCoach,'list="coaches"'))}</div>${datalist('coaches',S.data.lessons.map(l=>l.coach))}`;
+    b+=fld(t('focus'),inp('focus',r&&r.focus,`list="focuses" placeholder="${t('focusPh')}"`))+datalist('focuses',S.data.lessons.map(l=>l.focus));
     b+=fld(t('feedback'),`<textarea class="in" maxlength="4000" name="feedback" placeholder="${t('fbPh')}">${esc(r&&r.feedback||'')}</textarea>`);
     const oldHw=(r&&r.homework||[]).length>0; // 예전 숙제 목록이 있는 레슨만 그 칸을 보여줌
     b+=oldHw?`<div class="sec">${t('homework')}</div><div id="hws"></div><button type="button" class="ghost" onclick="addHw()">${t('addHw')}</button>`:'<div id="hws" hidden></div>';
@@ -1734,7 +1770,7 @@ function openForm(type,id,tpl){
   openSheet((F.isNew?'+ ':t('edit')+' · ')+t(type),b,`<button class="btn sec" onclick="sheetX()">${t('cancel')}</button><button class="btn" id="saveBtn" onclick="saveForm()">${t('save')}</button>`,'form');
   if(type==='practice')((r&&r.drills)||[]).forEach(d=>addDrill(d));
   if(type==='lessons'){const hw=(r&&r.homework)||[];if(hw.length)hw.forEach(h=>addHw(h));drawCpPrev()}
-  if(type==='rounds'){F.holes=resizeHoles((r&&r.holeData)||[],r?r.holes:18,r&&r.course);F.hi=0;drawHoles();recalcSummary()}
+  if(type==='rounds'){F.holes=resizeHoles((r&&r.holeData)||[],(r&&+r.holes)||18,r&&r.course);F.hi=0;drawHoles();recalcSummary()}
   ['main','before','after'].forEach(drawMedia);
 }
 function setFeel(n){F.feel=F.feel===n?0:n;document.querySelectorAll('#feel button').forEach((b,i)=>b.classList.toggle('on',i+1===F.feel))}
@@ -2068,15 +2104,27 @@ const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 function dayName(d){const i=DAYN.indexOf(String(d).slice(0,3));return i<0?esc(d):(S.lang==='ko'?t('days')[i]+'요일':d)}
 function allEvents(){
   const own=S.data.events||[],ids=new Set(own.map(e=>e.gcalId).filter(Boolean)),del=new Set(own.map(e=>e.id));
-  return [...own,...(S.gcal||[]).filter(g=>!ids.has(g.gcalId)&&!del.has(g.id))].sort((a,b)=>(a.date+(a.time||'00:00')).localeCompare(b.date+(b.time||'00:00')));
+  return [...own.map(evFix),...(S.gcal||[]).filter(g=>!ids.has(g.gcalId)&&!del.has(g.id)).map(evFix)].sort((a,b)=>(a.date+(a.time||'00:00')).localeCompare(b.date+(b.time||'00:00')));
+}
+/* 제목에 붙은 투어 표시([FCG] · U.S. Kids Golf …)로 구글 캘린더 일정도 대회·투어를 자동 판별 */
+function evFix(e){
+  if(!e||typeof e!=='object')return e;
+  const nt=normTour(e.tour),tour=(nt&&nt!=='other')?nt:tourOf([e.title,e.course].filter(Boolean).join(' '));
+  let kind=e.kind||(tour?'tournament':'other');
+  if(kind==='other'&&tour&&tour!=='other')kind='tournament';
+  if(kind===e.kind&&(!tour||kind!=='tournament'||tour===e.tour))return e;
+  const o=Object.assign({},e);o.kind=kind;if(kind==='tournament'&&tour)o.tour=tour;return o;
 }
 function evStart(e){return e.kind==='tournament'?(e.checkIn||e.time):e.time}
 /* 대회 제목 정리: "FCG FCG - Pala Mesa Resort" → 투어 태그 FCG + 골프장 Pala Mesa Resort (정식 이름이 없으면 골프장으로 표시) */
 const CRS_W=/\b(resort|country club|cc|golf|club|course|links|gc|g\.c\.|ranch|park)\b/i,EVT_W=/\b(classic|open|championship|champ|cup|invitational|series|tour|junior|qualifier|tournament|major|challenge|am|amateur|memorial|masters|finals?)\b/i;
 function cleanEv(e){
-  let ti=String(e.title||'').trim(),co=String(e.course||'').trim();const tour=normTour(e.tour)==='other'?'':normTour(e.tour);
-  ti=ti.replace(/^\[[^\]]{1,12}\]\s*/,'');
+  let ti=String(e.title||'').trim(),co=String(e.course||'').trim();let tour=normTour(e.tour)==='other'?'':normTour(e.tour);
+  if(!tour)tour=tourOf(ti);
+  ti=ti.replace(/^\[[^\]]{1,16}\]\s*/,'');
   if(tour){const re=new RegExp('^('+tour.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*)+([-–—:|@·]\\s*)?','i');for(let i=0;i<3;i++)ti=ti.replace(re,'').trim()}
+  /* 'U.S. Kids Golf Classic' 처럼 정식 이름으로 붙은 투어 표시도 같은 규칙으로 뗌 */
+  for(let i=0;i<3;i++){const b=ti,nx=ti.replace(TOUR_PREFIX,'').trim();if(nx===b)break;ti=nx}
   ti=ti.replace(/^[-–—:|@·]\s*/,'').trim();
   if(co&&ti){
     if(nrm(ti)===nrm(co))ti='';
@@ -2089,8 +2137,8 @@ function cleanEv(e){
   return {title:ti,course:co};
 }
 function evName(e){
-  if(e.kind==='tournament'){const c=cleanEv(e);return (e.tour?`<span class="tag t">${esc(tourLabel(e.tour))}</span>`:'')+esc(c.title||c.course||t('evNoName'))}
-  if(e.kind==='lesson')return esc(t('k_lesson')+(e.coach?' · '+e.coach:'')+(e.title?' · '+e.title:''));
+  if(e.kind==='tournament'){const c=cleanEv(e);return tourTag(e.tour)+esc(c.title||c.course||t('evNoName'))}
+  if(e.kind==='lesson'){const ti=String(e.title||'').trim(),dup=!ti||nrm(ti)===nrm(t('k_lesson'))||/^lesson$/i.test(ti);return esc(t('k_lesson')+(e.coach?' · '+e.coach:'')+(!dup?' · '+ti:''))}
   if(e.kind==='practice')return esc(t('k_practice')+(e.title?' · '+e.title:''));
   if(e.kind==='plan')return '🤖 '+esc((e.items||[]).map(i=>t('c_'+i.cat)+' '+i.minutes+(S.lang==='ko'?'분':'m')).join(', '));
   return esc(e.title||'');
@@ -2401,7 +2449,7 @@ function drawImport(){
     const r=buildRound(it.raw),tp=r.score!=null&&r.par!=null?r.score-r.par:null,nh=(r.holeData||[]).filter(hasHole).length,ns=(r.holeData||[]).reduce((a,h)=>a+h.shots.length,0);
     const unclear=(it.raw.unclear||[]).filter(Boolean),cf=it.raw.confidence;
     return `<div class="impc ${it.done?'done':''}"><div class="row between"><span class="small muted">${fmtD(r.date)}</span>${cf?`<span class="conf ${esc(cf)}">${t('conf_'+cf)}</span>`:''}</div>
-     <div class="t">${r.kind==='tournament'?`<span class="tag t">${t('tournament')}</span>`:`<span class="tag pr">${t('pr')}</span>`}${esc(r.event||r.course||'–')}</div>
+     <div class="t">${r.kind==='tournament'?`<span class="tag t">${t('tournament')}</span>`:`<span class="tag pr">${t('pr')}</span>`}${esc(roundName(r)||'–')}</div>
      <div class="small muted">${[r.event&&r.course?esc(r.course):'',r.holes+'H',r.place?'#'+esc(r.place):''].filter(Boolean).join(' · ')}</div>
      <div class="row" style="margin-top:6px;gap:14px"><b style="font-size:20px">${r.score!=null?r.score:'–'}</b><span class="muted">${tp!=null?signed(tp,0):''}</span>
       <span class="small muted">${[r.putts!=null?t('putts')+' '+r.putts:'',nh?t('impHoles',{n:nh}):'',ns?t('impShots',{n:ns}):''].filter(Boolean).join(' · ')}</span></div>
@@ -2962,7 +3010,7 @@ function vReport(){
   ${empty?`<section class="card"><div class="empty">${t('noData')}</div></section>`:`
   <section class="card"><h3>${t('summary')}</h3><div class="kv"><div><b>${fmtMin(d.tot)}</b><span>${t('practiceTime')}</span></div><div><b>${d.ps.length}</b><span>${t('sessions')}</span></div><div><b>${d.rs.length} / ${d.lsn.length}</b><span>${t('rounds')} / ${t('lessons')}</span></div></div>
    <div style="margin-top:12px">${CATS.filter(c=>d.ct[c]).map(c=>`<div class="hbar"><span><i class="dot" style="background:${CC[c]}"></i>${t('c_'+c)}</span><div class="track"><i style="width:${d.ct[c]/cmax*100}%;background:${CC[c]}"></i></div><span class="val">${fmtMin(d.ct[c])}</span></div>`).join('')}</div></section>
-  ${d.rs.length?`<section class="card"><h3>${t('rounds')}</h3><table class="rt"><tr><th>${t('date')}</th><th>${t('course')}</th><th>${t('score')}</th><th>${t('putts')}</th><th>GIR</th><th>FW</th></tr>${d.rs.map(r=>`<tr><td>${fmtS(pd(r.date))}</td><td>${r.kind==='tournament'?`<span class="tag t">${esc(tourLabel(r.tour)||'T')}</span>`:''}${esc(r.event||r.course||'')}</td><td><b>${r.score!=null?r.score:'–'}</b> <span class="muted">${r.score!=null&&r.par!=null?signed(r.score-r.par,0):''}</span></td><td>${r.putts!=null?r.putts:'–'}</td><td>${r.gir!=null?r.gir+'/'+r.holes:'–'}</td><td>${r.fairways!=null?r.fairways+'/'+(r.fwHoles||''):'–'}</td></tr>`).join('')}</table></section>`:''}
+  ${d.rs.length?`<section class="card"><h3>${t('rounds')}</h3><table class="rt"><tr><th>${t('date')}</th><th>${t('course')}</th><th>${t('score')}</th><th>${t('putts')}</th><th>GIR</th><th>FW</th></tr>${d.rs.map(r=>`<tr><td>${fmtS(pd(r.date))}</td><td>${r.kind==='tournament'?tourTag(r.tour):''}${esc(roundName(r))}</td><td><b>${r.score!=null?r.score:'–'}</b> <span class="muted">${r.score!=null&&r.par!=null?signed(r.score-r.par,0):''}</span></td><td>${r.putts!=null?r.putts:'–'}</td><td>${r.gir!=null?r.gir+'/'+r.holes:'–'}</td><td>${r.fairways!=null?r.fairways+'/'+(r.fwHoles||''):'–'}</td></tr>`).join('')}</table></section>`:''}
   ${hwReportCard(a,b)}
   ${cpReportCard(a,b)}
   ${S.role==='parent'?`<button class="addbtn" id="pdfBtn" ${online()?'':'disabled'} onclick="makePdf()">${t('makePdf')}</button>`:''}${online()?'':`<div class="note center">${t('needOnline')}</div>`}<div id="pdfOut"></div>`}`;
@@ -2977,7 +3025,7 @@ function pdfHtml(a,b){
   if(cats.length)x+=h2(t('byCat'))+`<table style="border-collapse:collapse;width:100%"><tr>${cats.map(c=>`<th ${th}>${t('c_'+c)}</th>`).join('')}</tr><tr>${cats.map(c=>`<td ${td}>${fmtMin(d.ct[c])}</td>`).join('')}</tr></table>`;
   const dr=[];d.ps.forEach(p=>(p.drills||[]).forEach(q=>dr.push(Object.assign({date:p.date},q))));
   if(dr.length)x+=h2(t('drills'))+`<table style="border-collapse:collapse;width:100%"><tr><th ${th}>${t('date')}</th><th ${th}>${t('cat')}</th><th ${th}>${t('drills')}</th><th ${th}>${t('made')}/${t('att')}</th></tr>${dr.map(q=>`<tr><td ${td}>${fmtS(pd(q.date))}</td><td ${td}>${t('c_'+q.cat)}</td><td ${tdl}>${esc(q.name)}</td><td ${td}>${q.made!=null?q.made:'–'}/${q.att!=null?q.att:'–'}</td></tr>`).join('')}</table>`;
-  if(d.rs.length)x+=h2(t('rounds'))+`<table style="border-collapse:collapse;width:100%"><tr><th ${th}>${t('date')}</th><th ${th}>${t('kind')}</th><th ${th}>${t('course')}</th><th ${th}>${t('score')}</th><th ${th}>${t('putts')}</th><th ${th}>GIR</th><th ${th}>FW</th><th ${th}>3P</th><th ${th}>${t('place')}</th></tr>${d.rs.map(r=>`<tr><td ${td}>${fmtS(pd(r.date))}</td><td ${td}>${r.kind==='tournament'?esc(tourLabel(r.tour)||t('tournament')):t('pr')}</td><td ${tdl}>${esc(r.event||'')}${r.event&&r.course?' / ':''}${esc(r.course||'')} (${r.holes}H)</td><td ${td}><b>${r.score!=null?r.score:'–'}</b> ${r.score!=null&&r.par!=null?'('+signed(r.score-r.par,0)+')':''}</td><td ${td}>${r.putts!=null?r.putts:'–'}</td><td ${td}>${r.gir!=null?r.gir+'/'+r.holes:'–'}</td><td ${td}>${r.fairways!=null?r.fairways+'/'+(r.fwHoles||''):'–'}</td><td ${td}>${r.threePutts!=null?r.threePutts:'–'}</td><td ${td}>${esc(r.place||'')}</td></tr>`).join('')}</table>`;
+  if(d.rs.length)x+=h2(t('rounds'))+`<table style="border-collapse:collapse;width:100%"><tr><th ${th}>${t('date')}</th><th ${th}>${t('kind')}</th><th ${th}>${t('course')}</th><th ${th}>${t('score')}</th><th ${th}>${t('putts')}</th><th ${th}>GIR</th><th ${th}>FW</th><th ${th}>3P</th><th ${th}>${t('place')}</th></tr>${d.rs.map(r=>`<tr><td ${td}>${fmtS(pd(r.date))}</td><td ${td}>${r.kind==='tournament'?esc(tourLabel(r.tour)||t('tournament')):t('pr')}</td><td ${tdl}>${esc(roundName(r))}${r.course&&nrm(roundName(r))!==nrm(r.course)?' / '+esc(r.course):''} (${r.holes||18}H)</td><td ${td}><b>${r.score!=null?r.score:'–'}</b> ${r.score!=null&&r.par!=null?'('+signed(r.score-r.par,0)+')':''}</td><td ${td}>${r.putts!=null?r.putts:'–'}</td><td ${td}>${r.gir!=null?r.gir+'/'+r.holes:'–'}</td><td ${td}>${r.fairways!=null?r.fairways+'/'+(r.fwHoles||''):'–'}</td><td ${td}>${r.threePutts!=null?r.threePutts:'–'}</td><td ${td}>${esc(r.place||'')}</td></tr>`).join('')}</table>`;
   {const c=cpReport(a,b);if(c.planned||c.targets.length){x+=h2(t('cpReport'))+`<div style="font-size:12px">${t('cpDone')}: <b>${c.planned?c.done+' / '+c.planned:c.done}</b></div>`;
     if(c.targets.length)x+=`<table style="border-collapse:collapse;width:100%;margin-top:6px"><tr><th ${th}>${t('cpReport')}</th><th ${th}>${t('date')}</th><th ${th}>${t('summary')}</th></tr>${c.targets.map(o=>`<tr><td ${tdl}>${esc(o.label)}${o.type==='ratio'?` (${o.goal||o.n}/${o.n})`:''}</td><td ${tdl}>${o.rows.map(r=>`${fmtS(pd(r.date))} ${r.val}${o.type==='ratio'?'/'+o.n:''}${r.ok?' ✓':''}`).join(', ')}</td><td ${td}>${esc(o.sum)}</td></tr>`).join('')}</table>`}}
   const notes=d.ps.filter(p=>p.notes);
