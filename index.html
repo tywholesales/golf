@@ -1413,8 +1413,9 @@ function tourGroups(){
 }
 function evGroupTotals(g){
   const rs=g.rs,sc=rs.filter(r=>r.score!=null);
-  const total=sc.length?sc.reduce((a,r)=>a+r.score,0):null;
-  const par=sc.length&&sc.every(r=>r.par!=null)?sc.reduce((a,r)=>a+r.par,0):null;
+  const allScored=rs.length>0&&sc.length===rs.length;
+  const total=allScored?rs.reduce((a,r)=>a+r.score,0):null;
+  const par=allScored&&rs.every(r=>r.par!=null)?rs.reduce((a,r)=>a+r.par,0):null;
   const toPar=total!=null&&par!=null?total-par:null;
   let place='',field='';
   for(let i=rs.length-1;i>=0;i--){if(!place&&rs[i].place)place=rs[i].place;if(!field&&rs[i].field)field=rs[i].field;if(place&&field)break}
