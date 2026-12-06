@@ -371,6 +371,52 @@ table.st th{font-size:11px;color:var(--sub);font-weight:600;padding:5px 4px;text
 table.st th:first-child,table.st td:first-child{text-align:left}
 table.st td{padding:7px 4px;border-top:1px solid var(--line);text-align:right}
 table.st td.bar{width:38%}
+/* ===== 안 B: 역할별 화면 (라이언 3탭 / 엄마 5탭) ===== */
+.kidcard{padding:18px 16px}
+.kidcard .qhead{display:flex;align-items:center;gap:8px;margin-top:14px}
+.kidcount{margin-left:auto;font-size:12px;font-weight:800;color:#c6ef5e}
+button.qrow{border:0;width:100%;text-align:left;color:#fff;font:inherit;cursor:pointer;background:rgba(255,255,255,.08)}
+button.qrow:active{transform:scale(.985)}
+.qrow .qt b{display:block;font-size:14.5px;font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qrow .qt small{display:block;font-size:11.5px;color:rgba(255,255,255,.7);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qrow.done .qt small{color:rgba(198,239,94,.8)}
+.qrow .kx{width:26px;height:26px;border-radius:9px;border:2px solid rgba(255,255,255,.35);flex:none;display:grid;place-items:center;font-size:14px;font-weight:900;color:#14261c;line-height:1}
+.qrow.done .kx{background:#c6ef5e;border-color:#c6ef5e}
+.qrow .qp{font-size:12px;font-weight:800;color:#c6ef5e;white-space:nowrap;flex:none}
+.kidnote{text-align:center;font-size:12px;color:rgba(255,255,255,.62);margin-top:12px}
+.kidempty{background:rgba(255,255,255,.08);border-radius:12px;padding:14px;text-align:center;font-size:13px;color:rgba(255,255,255,.8)}
+.kidcard .qrow.done .qt b{text-decoration:none}
+.kidcard .qrow.done .ktt{text-decoration:line-through;opacity:.75}
+.kidcard .qrow .kic{display:inline-block;margin-right:4px}
+.kidtgt{display:flex;align-items:center;gap:6px;margin:2px 0 10px 36px;font-size:12px;color:rgba(255,255,255,.8)}
+.kidtgt input{width:54px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;text-align:center;font-size:15px;font-weight:700}
+button.kidnote{display:block;width:100%;border:0;background:transparent;cursor:pointer}
+.kidbadge{margin-top:12px;text-align:center}
+.kidbadge button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.qadds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.qadds .addbtn{margin:0;padding:13px 6px;font-size:14px}
+.qadds .addbtn.sec{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.qadds .addbtn.tmp{grid-column:1/3;background:#fff;color:var(--ink);border:1px solid var(--line);display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700}
+.evg{padding:12px 14px}
+.evgh{display:flex;gap:10px;align-items:flex-start}
+.evgt{flex:1;min-width:0}
+.evgt b{display:block;font-size:14.5px;letter-spacing:-.2px;line-height:1.35}
+.evgt .small{display:block;margin-top:2px}
+.evgs{text-align:right;flex:none}
+.evgs b{display:block;font-size:17px;letter-spacing:-.3px;white-space:nowrap}
+.evgs span{display:block;font-size:11.5px;white-space:nowrap}
+.evgr{margin-top:8px;border-top:1px solid var(--line)}
+.evgr .r{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13px}
+.evgr .r:first-child{border-top:0}
+.evgr .r .rd{color:var(--sub);min-width:54px;font-size:12px}
+.evgr .r b{font-size:15px;letter-spacing:-.2px}
+.evgr .r .rp{margin-left:auto;color:var(--sub);font-size:12px;white-space:nowrap}
+.pvsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 2px}
+.pvsum div{background:var(--bg);border-radius:10px;padding:9px 4px;text-align:center}
+.pvsum b{display:block;font-size:17px;letter-spacing:-.3px}
+.pvsum span{font-size:11px;color:var(--sub)}
+.oneline{font-size:13.5px;line-height:1.5}
+.oneline b{color:var(--g)}
 </style>
 </head>
 <body>
@@ -565,6 +611,31 @@ gcalTag:'Google Calendar',dayEmpty:'Nothing scheduled',addThisDay:'+ Add event o
 logsDay:'Logged this day',calNote:'Events also go to Mom\'s Google Calendar "Ryan Golf", and events added there show up here',needDate:'Enter a date',
 allDay:'All day',calLegLog:'Logged',gcalErrMsg:'Google Calendar save failed (saved in the app)'}
 };
+/* 안 B: 역할별 화면 문구 */
+Object.assign(T.ko,{
+navToday:'오늘',navLog:'기록',navScores:'성적',navCal:'일정',
+segVol:'연습 & 주간량',segLessons:'레슨 & 숙제',segEvents:'대회별 묶음',segAll:'전체 라운드',segStats:'통계',
+filter:'필터',weekVol:'이번 주 연습',
+phToday:'라이언 오늘',phTodayLine:'연습 {p} · 숙제 {h} · 연속 {s}일',phNoHw:'숙제 없음',phMissions:'미션 {a}/{b}',
+phLastTour:'최근 대회 결과',phNoTour:'아직 대회 결과가 없어요',phAIFocus:'이번 주 AI 코치 제안',
+evGroupNo:'아직 대회 라운드가 없어요',evGroupTotal:'합산 {s}타',evGroupRound:'{n}R',evGroupPlace:'최종 {p}',evGroupField:'/ {n}명',
+calReportSub:'이번 주·이번 달 리포트를 PDF로 만들어 코치님께 보낼 수 있어요',calReport:'📄 주간·월간 리포트 (PDF)',
+kidQuick:'빠른 기록',kidToday:'오늘 할 일 & 미션',kidAllDone:'오늘 미션 완료!',kidLeft:'남은 미션 {n}개',
+kidCalNone:'이번 주는 티타임·레슨이 없어요',kidCalNext:'다가오는 일정',kidCalNoNext:'앞으로 잡힌 티타임·레슨이 없어요',
+reflectBtn:'📅 다음 주 연습 플랜으로 반영',reflectDone:'연습 플랜 {n}일치를 라이언 화면에 넣었어요',reflectNone:'반영할 연습 플랜이 없어요',reflectConfirm:'AI 제안을 이번 주·다음 주 연습 플랜으로 넣을까요? 그 날짜의 AI 플랜은 새 내용으로 바뀌어요.'
+});
+Object.assign(T.en,{
+navToday:'Today',navLog:'Log',navScores:'Scores',navCal:'Schedule',
+segVol:'Practice & volume',segLessons:'Lessons & homework',segEvents:'By event',segAll:'All rounds',segStats:'Stats',
+filter:'Filter',weekVol:'Practice this week',
+phToday:'Ryan today',phTodayLine:'Practice {p} · Homework {h} · Streak {s} days',phNoHw:'No homework',phMissions:'Missions {a}/{b}',
+phLastTour:'Latest tournament',phNoTour:'No tournament results yet',phAIFocus:"This week's AI coach focus",
+evGroupNo:'No tournament rounds yet',evGroupTotal:'Total {s}',evGroupRound:'R{n}',evGroupPlace:'Final {p}',evGroupField:'/ {n} players',
+calReportSub:'Make a weekly or monthly PDF report to send to the coach',calReport:'📄 Weekly / monthly report (PDF)',
+kidQuick:'Quick log',kidToday:"Today's to-dos & missions",kidAllDone:'All missions done today!',kidLeft:'{n} missions left',
+kidCalNone:'No tee times or lessons this week',kidCalNext:'Coming up',kidCalNoNext:'No tee times or lessons scheduled',
+reflectBtn:'📅 Apply as next week\'s practice plan',reflectDone:'Added {n} days of practice plan to Ryan\'s screen',reflectNone:'No practice plan to apply',reflectConfirm:'Apply the AI suggestion as this and next week\'s practice plan? Existing AI plans on those days will be replaced.'
+});
 const CATS=['driver','wood','iron','wedge','chip','bunker','putt'];
 const CC={driver:'#1f7a4d',wood:'#3f9b64',iron:'#2bb5a0',wedge:'#86b93a',chip:'#c9a52a',bunker:'#df8a3a',putt:'#5b70d8',mental:'#8a5bd8',course:'#3a8fc7'};
 const FEEL=['😫','😕','🙂','😀','🔥'];
@@ -895,22 +966,30 @@ function render(){setTimeout(()=>a11y(document),0);
   if(S.mode!=='app')return;
   const ae=document.activeElement,keep=ae&&ae.id==='askIn'?{s:ae.selectionStart,e:ae.selectionEnd}:null;
   renderHdr();
-  const tabs=[['home','🏠'],['cal','📅'],['practice','🏌️'],['rounds','⛳'],['lessons','🎓'],['coach','🤖']];
-  document.getElementById('nav').innerHTML=tabs.map(([k,i])=>`<button class="${S.tab===k?'on':''}" onclick="go('${k}')"><i>${i}</i>${t(k)}${k==='coach'&&newAI()&&S.tab!=='coach'?'<span class="nd"></span>':''}</button>`).join('');
+  const tabs=navTabs();
+  if(S.tab!=='report'&&!tabs.some(x=>x[0]===S.tab))S.tab='home';
+  document.getElementById('nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${S.tab===k?'on':''}" onclick="go('${k}')"><i>${i}</i>${l}${k==='coach'&&newAI()&&S.tab!=='coach'?'<span class="nd"></span>':''}</button>`).join('');
   const v={home:vHome,cal:vCal,practice:vPractice,rounds:vRounds,lessons:vLessons,coach:vCoach,report:vReport}[S.tab];
   document.getElementById('main').innerHTML=(online()?'':`<div class="offbar">📴 ${t('offBar')}</div>`)+v();
   if(S.tab==='coach'&&S.analyses[0])ls('seenAI',S.analyses[0].id);
   hydrate(document.getElementById('main'));
-  if(S.role==='kid'&&!todayQ()&&!S._qmk&&ls('lastSync')&&!S.syncing&&!offDay(today())){S._qmk=true;ensureToday().then(()=>{S._qmk=false;if(S.tab==='home'||S.tab==='practice')render()})}
+  if(S.role==='kid'&&!todayQ()&&!S._qmk&&ls('lastSync')&&!S.syncing&&!offDay(today())){S._qmk=true;ensureToday().then(()=>{S._qmk=false;if(S.tab==='home')render()})}
   if(S.role==='kid'&&!document.getElementById('sheetBg').classList.contains('open')&&!document.querySelector('.celebrate'))checkAuto();
   if(keep){const i=document.getElementById('askIn');if(i){i.focus();try{i.setSelectionRange(keep.s,keep.e)}catch(e){}}}
   if(S.chatScroll&&S.tab==='coach'&&S.coachTab==='ask'){S.chatScroll=false;requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}
 }
+/* 하단 탭: 라이언(3) · 엄마(5) */
+function navTabs(){return S.role==='kid'
+  ?[['home','🏠',t('navToday')],['rounds','⛳',t('navLog')],['cal','📅',t('navCal')]]
+  :[['home','🏠',t('home')],['cal','📅',t('navCal')],['rounds','⛳',t('navScores')],['practice','🏌️',t('practice')],['coach','🤖',t('coach')]]}
 function go(k){S.tab=k;window.scrollTo(0,0);render()}
 function setLang(l){S.lang=l||(S.lang==='ko'?'en':'ko');ls('lang',S.lang);if(SHEET==='settings'&&document.getElementById('sheetBg').classList.contains('open')){renderHdr();openSettings();render()}else render()}
 
 /* ================= 홈 ================= */
-function vHome(){
+function vHome(){return S.role==='kid'?vKidHome():vParentHome()}
+
+/* ---------- 이번 주 연습량 (엄마 홈 · 연습 탭) ---------- */
+function weekVolCard(){
   const ws=addDays(weekStart(new Date()),S.wk*7),we=addDays(ws,6);
   const ps=S.data.practice.filter(p=>inR(p.date,ws,we));
   const td=today(),cur=S.wk===0,cut=cur?addDays(pd(td),-7):addDays(ws,-1);
@@ -921,32 +1000,81 @@ function vHome(){
   const days=[...Array(7)].map((_,i)=>{const d=ymd(addDays(ws,i));return{d,m:sumMin(ps.filter(p=>p.date===d))}});
   const dmax=Math.max(1,...days.map(x=>x.m));
   const wl=S.wk===0?t('thisWeek'):S.wk===-1?t('lastWeek'):fmtS(ws)+' – '+fmtS(we);
-  const fl=unseenFlags();
-  const lim=ymd(addDays(new Date(),14));
-  const nextAll=allEvents().filter(e=>e.kind!=='plan'&&evEnd(e)>=td&&e.date<=lim),next=nextAll.slice(0,3);
-  const a=latestFull(),r=a&&a.result||{};
-  const focus=r.headline?L(r.headline):'';
-  const gap=(r.gaps||[])[0];
-  const hcl=activeCoach(ymd(addDays(new Date(),1))),hg=hcl?(hcl.plan.goals||[]).slice(0,3).map(x=>esc(L(x))).join(' · '):'';
-  let pw='';if(S.role==='parent'){const ps=prevServer();if(ps&&ps.counts&&!ls('migrated_'+ps.url.slice(-12))){const a=(ps.counts.rounds||0)+(ps.counts.practice||0)+(ps.counts.lessons||0)+(ps.counts.events||0),b=S.data.rounds.length+S.data.practice.length+S.data.lessons.length+(S.data.events||[]).length;
-    if(a>b)pw=`<section class="card" style="border:2px solid var(--or)"><div class="small">${t('prevWarn',{u:esc(ps.url.replace(/\/exec$/,'').slice(-8)),a,b})}</div><button class="addbtn" style="margin-top:8px" onclick="openMigrate('${esc(ps.url)}')">${t('prevWarnBtn')}</button></section>`}}
-  return `${pw}${fl.length?`<section class="card flagcard tempocard" onclick="S.tab='coach';S.coachTab='ask';S.chatScroll=true;render()"><div style="font-size:26px">🚩</div><div style="flex:1"><b>${t('flagN',{n:fl.length})}</b><div class="small muted">${t('flagSub')}</div></div></section>`:''}${aiTeaser()}
-  ${todayCard()}${questCard()}<button class="addbtn" onclick="openForm('practice',null,{date:'${td}'})">${t('addP')}</button>
-  <section class="card">
+  const ct=catTot(ps),top=CATS.filter(c=>ct[c]>0).sort((a,b)=>ct[b]-ct[a]).slice(0,4);
+  return `<section class="card">
    <div class="row between"><button class="icon" onclick="S.wk--;render()">‹</button>
-    <div class="center"><b>📋 ${t('wrT')} · ${wl}</b><div class="small muted">${fmtS(ws)} – ${fmtS(we)}</div></div>
+    <div class="center"><b>📋 ${t('weekVol')}</b><div class="small muted">${wl} · ${fmtS(ws)} – ${fmtS(we)}</div></div>
     <button class="icon" ${S.wk>=0?'disabled':''} onclick="S.wk++;render()">›</button></div>
    <div class="row between" style="margin-top:10px;align-items:flex-end"><div><div class="small muted">${t('wrPrac')}</div><div class="wkTot">${fmtMin(tot)}</div><div class="small muted">${t('wkSum',{n:ps.length})}</div></div>
     <span class="diffc ${diff>=0?'up':'down'}">${diff>=0?'+':'−'}${fmtMin(Math.abs(diff))}</span></div>
    <div class="small muted" style="margin-top:4px">${cur?t('vsSameDay',{d:t('wdFull')[(pd(td).getDay()+6)%7]}):t('vsLast')}${goal?' · '+t('goalPct',{a:fmtMin(goal),p:Math.round(tot/goal*100)}):''}</div>
    <div class="days sm">${days.map((x,i)=>`<div class="day ${x.d===td?'today':''}"><div class="dbar"><i style="height:${x.m/dmax*100}%"></i></div><span>${t('days')[i]}</span></div>`).join('')}</div>
-   ${(()=>{const ct=catTot(ps),top=CATS.filter(c=>ct[c]>0).sort((a,b)=>ct[b]-ct[a]).slice(0,4);return top.length?`<div class="small" style="margin-top:8px">${top.map(c=>`<i class="dot" style="background:${CC[c]}"></i>${t('c_'+c)} ${fmtMin(ct[c])}`).join(' · ')}</div>`:''})()}
-   ${weekReportBody(ws,we,cur)}
-   <button class="ghost" style="margin-top:10px" onclick="go('report')">${t('wrPdf')}</button>
-  </section>
-  <section class="card"><h3>📅 ${t('nextUp')}</h3>${next.length?next.map(e=>evRow(e,true)).join(''):`<div class="small muted">${t('noNext')}</div>`}<div class="small up" style="cursor:pointer;margin-top:6px" onclick="go('cal')">${nextAll.length>3?t('moreN',{n:nextAll.length-3}):t('seeCal')}</div></section>
-  <section class="card tempocard" onclick="go('coach')"><div style="font-size:26px">🎯</div><div style="flex:1;min-width:0"><b>${t('focusWk')}</b>${hg?`<div class="small">🎓 ${hg}</div>`:''}<div class="small ${focus||hg?'':'muted'}">${focus?'🤖 '+esc(focus):hg?'':t('focusNone')}</div>${gap&&gap.title?`<div class="small muted">🚀 ${esc(L(gap.title))}</div>`:''}</div><span class="muted" style="font-size:22px">›</span></section>
+   ${top.length?`<div class="small" style="margin-top:8px">${top.map(c=>`<i class="dot" style="background:${CC[c]}"></i>${t('c_'+c)} ${fmtMin(ct[c])}`).join(' · ')}</div>`:''}
+  </section>`;
+}
+
+/* ---------- 엄마: 홈 ---------- */
+function vParentHome(){
+  const td=today(),lim=ymd(addDays(new Date(),14));
+  const fl=unseenFlags();
+  const nextAll=allEvents().filter(e=>e.kind!=='plan'&&evEnd(e)>=td&&e.date<=lim),next=nextAll.slice(0,3);
+  const a=latestFull(),r=a&&a.result||{};
+  const focus=r.headline?L(r.headline):'';
+  const gap=(r.gaps||[])[0];
+  const hcl=activeCoach(ymd(addDays(new Date(),1))),hg=hcl?(hcl.plan.goals||[]).slice(0,3).map(x=>esc(L(x))).join(' · '):'';
+  let pw='';{const ps=prevServer();if(ps&&ps.counts&&!ls('migrated_'+ps.url.slice(-12))){const a2=(ps.counts.rounds||0)+(ps.counts.practice||0)+(ps.counts.lessons||0)+(ps.counts.events||0),b2=S.data.rounds.length+S.data.practice.length+S.data.lessons.length+(S.data.events||[]).length;
+    if(a2>b2)pw=`<section class="card" style="border:2px solid var(--or)"><div class="small">${t('prevWarn',{u:esc(ps.url.replace(/\/exec$/,'').slice(-8)),a:a2,b:b2})}</div><button class="addbtn" style="margin-top:8px" onclick="openMigrate('${esc(ps.url)}')">${t('prevWarnBtn')}</button></section>`}}
+  const mins=sumMin(S.data.practice.filter(p=>p.date===td));
+  const hw=hwRate(td,td),q=todayQ();
+  const hwTxt=hw?hw.done+'/'+hw.plan:(q?t('phMissions',{a:(q.items||[]).filter(x=>x.done).length,b:(q.items||[]).length}):t('phNoHw'));
+  const stk=streakNow();
+  const g=tourGroups()[0]||null;
+  return `${pw}${fl.length?`<section class="card flagcard tempocard" onclick="S.tab='coach';S.coachTab='ask';S.chatScroll=true;render()"><div style="font-size:26px">🚩</div><div style="flex:1"><b>${t('flagN',{n:fl.length})}</b><div class="small muted">${t('flagSub')}</div></div></section>`:''}${aiTeaser()}
+  <section class="card"><h3>📅 ${t('upcoming')}<small>${t('upCnt',{n:nextAll.length})}</small></h3>${next.length?next.map(e=>evRow(e,true)).join(''):`<div class="small muted">${t('noNext')}</div>`}<div class="small up" style="cursor:pointer;margin-top:6px" onclick="go('cal')">${nextAll.length>3?t('moreN',{n:nextAll.length-3}):t('seeCal')}</div></section>
+  <section class="card tempocard" onclick="go('practice')"><div style="font-size:26px">⛳</div><div style="flex:1;min-width:0"><b>${t('phToday')}</b><div class="oneline">${t('phTodayLine',{p:fmtMin(mins),h:hwTxt,s:stk})}</div></div><span class="muted" style="font-size:22px">›</span></section>
+  <section class="card" ${g?'style="cursor:pointer" onclick="S.rTab=\'events\';go(\'rounds\')"':''}><h3>🏆 ${t('phLastTour')}</h3>${g?evGroupSummary(g):`<div class="small muted">${t('phNoTour')}</div>`}</section>
+  <section class="card tempocard" onclick="go('coach')"><div style="font-size:26px">🎯</div><div style="flex:1;min-width:0"><b>${t('phAIFocus')}</b>${hg?`<div class="small">🎓 ${hg}</div>`:''}<div class="small ${focus||hg?'':'muted'}">${focus?'🤖 '+esc(focus):hg?'':t('focusNone')}</div>${gap&&gap.title?`<div class="small muted">🚀 ${esc(L(gap.title))}</div>`:''}</div><span class="muted" style="font-size:22px">›</span></section>
 `;
+}
+
+/* ---------- 라이언: 오늘 ---------- */
+function vKidHome(){
+  const td=today();
+  return kidTodayCard()+`<section class="card"><h3>⚡ ${t('kidQuick')}</h3><div class="qadds">
+   <button class="addbtn" onclick="openForm('practice',null,{date:'${td}'})">🏌️ ${t('addP')}</button>
+   <button class="addbtn sec" onclick="openForm('rounds')">⛳ ${t('addR')}</button>
+   <button class="addbtn tmp" onclick="openTempo()">🎵 ${t('tempo')}</button></div></section>`;
+}
+/* 코치 숙제 + AI 플랜 + 퀘스트 + 남은 숙제를 한 장의 체크리스트로 */
+function kidTodayCard(){
+  const td=today();
+  if(offDay(td)){const ev=allEvents().filter(e=>e.kind==='tournament'&&evCovers(e,td));
+    return `<section class="card"><h3>🏆 ${t('offT')}<small>${fmtD(td)}</small></h3>${ev.map(e=>evRow(e,true)).join('')}<div class="small muted">${t('offS')}</div></section>`}
+  const xp=totalXP(),lv=lvlOf(xp),lvA=lvlStart(lv),lvB=lvlStart(lv+1),stk=streakNow(),tdDone=doneDays().has(td);
+  const r=todayQ(),tp=S.data.practice.filter(p=>p.date===td),ct=catTot(tp);
+  const cl=activeCoach(td),cb=cl?coachBlocks(cl,td):[],cst=cl?coachState(td):{};
+  const left={...ct},rows=[];
+  cb.forEach(b=>{const c=cst[cl.id+'.'+b.id]||{},tg=b.target;
+    rows.push({ok:!!c.done,ic:QCATI[b.cat]||'🎓',tt:L(b.title),sub:[t('tagHw'),b.minutes?fmtMin(b.minutes):''].filter(Boolean).join(' · '),on:`cpTap('${cl.id}','${b.id}')`,
+      tg:tg?`<div class="kidtgt"><span>🎯 ${esc(L(tg.label))}</span><input type="number" inputmode="numeric" min="0" max="${tg.n||999}" value="${c.val??''}" onchange="cpVal('${cl.id}','${b.id}',this.value)">${tg.type==='ratio'?`<span>/ ${tg.n}</span>`:''}</div>`:''})});
+  if(!cb.length)allEvents().filter(e=>e.kind==='plan'&&e.date===td).forEach(e=>(e.items||[]).forEach(i=>{if(!CC[i.cat])return;
+    const m=+i.minutes||0,dn=Math.min(left[i.cat]||0,m||Infinity),ok=m>0&&dn>=m;left[i.cat]=Math.max(0,(left[i.cat]||0)-dn);
+    rows.push({ok,ic:'🤖',tt:t('c_'+i.cat)+(m?' '+fmtMin(m):''),sub:[t('tagPlan'),i.task?esc(L(i.task)):''].filter(Boolean).join(' · '),on:`openForm('practice',null,{date:'${td}'})`})}));
+  const hwIds=new Set();
+  if(r)(r.items||[]).forEach((q,i)=>{if(q.src==='hw'&&q.qid)hwIds.add(String(q.qid).slice(3));
+    rows.push({ok:!!q.done,ic:qIcon(q),tt:L(q.title),sub:q.done?'+'+(q.xpEarned||q.xp)+' XP':qProgText(q),on:`openQuest(${i})`})});
+  const hwDone=new Set();tp.forEach(p=>(p.homework||[]).forEach(id=>hwDone.add(id)));if(r)(r.hwDone||[]).forEach(id=>hwDone.add(id));
+  openHw().forEach(({l,h})=>{if(hwIds.has(h.id))return;
+    rows.push({ok:hwDone.has(h.id),ic:'🎓',tt:h.text,sub:t('tagHw'),on:`tapHw('${ID_RE.test(h.id)?h.id:''}')`})});
+  const dn=rows.filter(x=>x.ok).length,all=rows.length>0&&dn===rows.length;
+  return `<section class="qcard kidcard">
+   <div class="qtop"><span class="flame ${tdDone?'on':''}">🔥</span><b>${t('qStreakN',{n:stk})}</b><span class="lvpill">Lv.${lv} ${esc(lvlName(lv))}</span></div>
+   <div class="xpbar"><i style="width:${Math.min(100,(xp-lvA)/(lvB-lvA)*100)}%"></i><span>${xp-lvA} / ${lvB-lvA} XP</span></div>
+   <div class="qhead">${t('kidToday')}<span class="kidcount">${dn}/${rows.length}</span></div>
+   ${rows.length?rows.map(x=>`<div class="krow"><button class="qrow ${x.ok?'done':''}" onclick="${x.on}"><span class="kx">${x.ok?'✓':''}</span><span class="qt"><b><span class="kic">${x.ic}</span><span class="ktt">${esc(x.tt)}</span></b><small>${x.sub||''}</small></span></button>${x.tg||''}</div>`).join(''):`<div class="kidempty">${t('todoEmpty')}</div>`}
+   ${all?`<div class="kidnote">🏆 ${t('kidAllDone')}</div>`:(rows.length?`<div class="kidnote">${t('kidLeft',{n:rows.length-dn})}</div>`:'')}
+   <div class="kidbadge"><button onclick="openQuest()">🎮 ${t('qBadges')} · Lv.${lv}</button></div>
+  </section>`;
 }
 /* 분석이 요약한 주(월요일): 서버가 저장한 weekOf, 없으면 분석한 날의 지난주 */
 function anWeek(x){if(x.weekOf)return x.weekOf;const d=String(x.date||x.created||'').slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(d)?ymd(addDays(weekStart(pd(d)),-7)):''}
@@ -1255,22 +1383,135 @@ function listView(type,addKey){
   return `<button class="addbtn" onclick="openForm('${type}')">${t(addKey)}</button>
   <section class="card">${l.length?l.map(r=>rowHtml(type,r)).join(''):`<div class="empty">${t('none')}</div>`}</section>`;
 }
-function vPractice(){return todayCard()+questCard()+`<section class="card tempocard" onclick="openTempo()"><div style="font-size:30px">🎵</div><div style="flex:1"><b>${t('tempo')}</b><div class="small muted">${t('tempoSub')}</div></div><span class="muted" style="font-size:22px">›</span></section>`+listView('practice','addP')}
-function vRounds(){
-  const tab=S.rTab||'list';
-  const seg=`<div class="seg" role="tablist">${['list','stats'].map(k=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" onclick="S.rTab='${k}';render()">${t('rt_'+k)}</button>`).join('')}</div>`;
-  if(tab==='stats')return seg+trendCard()+shotStatsCard(S.cmp);
+function listOnly(type){
+  const l=S.data[type].slice().sort(byDateDesc);
+  return `<section class="card">${l.length?l.map(r=>rowHtml(type,r)).join(''):`<div class="empty">${t('none')}</div>`}</section>`;
+}
+/* ===== 엄마: 연습 (연습 & 주간량 / 레슨 & 숙제) ===== */
+function vPractice(){
+  const pm=S.pTab||'vol';
+  const seg=`<div class="seg" role="tablist">${[['vol',t('segVol')],['lessons',t('segLessons')]].map(([k,l])=>`<button role="tab" aria-selected="${pm===k}" class="${pm===k?'on':''}" onclick="S.pTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  if(pm==='lessons')return seg+hwCard()+`<button class="addbtn" onclick="openForm('lessons')">${t('addL')}</button>`+listOnly('lessons');
+  return seg+weekVolCard()+`<section class="card tempocard" onclick="openTempo()"><div style="font-size:30px">🎵</div><div style="flex:1"><b>${t('tempo')}</b><div class="small muted">${t('tempoSub')}</div></div><span class="muted" style="font-size:22px">›</span></section>
+  <button class="addbtn" onclick="openForm('practice')">${t('addP')}</button>`+listOnly('practice');
+}
+/* ===== 대회별 묶음: eventId 또는 같은 대회명 + 연속 날짜 ===== */
+function tourGroups(){
+  const rs=S.data.rounds.filter(r=>(r.kind||'practice')==='tournament').slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const groups=[];
+  rs.forEach(r=>{
+    const nm=nrm(r.event||r.course||'');
+    let g=(r.eventId?groups.find(x=>x.key===r.eventId):null)||(nm?groups.find(x=>nrm(x.event||x.course||'')===nm&&Math.abs((pd(r.date)-pd(x.last))/864e5)<=1):null);
+    if(!g){g={key:r.eventId||('g'+groups.length+'_'+r.date),event:r.event||r.course||'',course:r.course||'',tour:r.tour||'',rs:[],last:r.date};groups.push(g)}
+    if(r.eventId)g.key=r.eventId;
+    g.rs.push(r);g.last=r.date;
+    if(!g.event&&r.event)g.event=r.event;
+    if(!g.course&&r.course)g.course=r.course;
+    if(!g.tour&&r.tour)g.tour=r.tour;
+  });
+  return groups.sort((a,b)=>b.last.localeCompare(a.last));
+}
+function evGroupTotals(g){
+  const rs=g.rs,sc=rs.filter(r=>r.score!=null);
+  const total=sc.length?sc.reduce((a,r)=>a+r.score,0):null;
+  const par=sc.length&&sc.every(r=>r.par!=null)?sc.reduce((a,r)=>a+r.par,0):null;
+  const toPar=total!=null&&par!=null?total-par:null;
+  let place='',field='';
+  for(let i=rs.length-1;i>=0;i--){if(!place&&rs[i].place)place=rs[i].place;if(!field&&rs[i].field)field=rs[i].field;if(place&&field)break}
+  return {n:rs.length,total,par,toPar,place,field};
+}
+function evGroupLabel(g){const ce=cleanEv({title:g.event,course:g.course,tour:g.tour});return (g.tour&&normTour(g.tour)!=='other'?tourLabel(g.tour)+' · ':'')+(ce.title||ce.course||t('evNoName'))}
+function evGroupPlace(p){const s=String(p==null?'':p).trim();return /^\d+$/.test(s)?s+'위':s}
+function evGroupSummary(g){
+  const x=evGroupTotals(g),d0=g.rs[0].date,d1=g.rs[g.rs.length-1].date,lab=evGroupLabel(g);
+  const course=g.course&&nrm(lab)!==nrm(g.course)?' · '+esc(g.course):'';
+  return `<div class="evgh"><div class="evgt"><b>${x.n>1?`<span class="tag t">${t('nRounds',{n:x.n})}</span>`:''}${esc(lab)}</b><span class="small muted">${d0===d1?fmtD(d0):fmtRange(d0,d1)}${course}</span></div>
+   <div class="evgs"><b>${x.total!=null?x.total+'타':'–'}</b><span class="${x.toPar!=null&&x.toPar<=0?'up':(x.toPar!=null?'down':'muted')}">${x.toPar!=null?signed(x.toPar,0):''}</span><span class="muted">${x.place?t('evGroupPlace',{p:esc(evGroupPlace(x.place))})+(x.field?' '+t('evGroupField',{n:x.field}):''):''}</span></div></div>`;
+}
+function evGroupCard(g){
+  if(g.rs.length===1){const r=g.rs[0];
+    return `<section class="card evg" style="cursor:pointer" onclick="openDetail('rounds','${r.id}')">${evGroupSummary(g)}</section>`}
+  const rows=g.rs.map((r,i)=>`<div class="r" onclick="openDetail('rounds','${r.id}')"><span class="rd">${t('evGroupRound',{n:i+1})} ${fmtS(pd(r.date))}</span><b>${r.score!=null?r.score:'–'}</b><span class="small ${r.score!=null&&r.par!=null&&r.score-r.par<=0?'up':'muted'}">${r.score!=null&&r.par!=null?signed(r.score-r.par,0):''}</span><span class="rp">${r.place?'#'+esc(r.place)+(r.field?' / '+r.field:'')+' ›':'›'}</span></div>`).join('');
+  return `<section class="card evg">${evGroupSummary(g)}<div class="evgr">${rows}</div></section>`;
+}
+function roundFilterBar(){
   const f=S.rf||(S.rf={q:'',kind:'',tour:'',course:'',from:'',to:''});
   const courses=[...new Set(S.data.rounds.map(r=>r.course).filter(Boolean))].sort();
-  const tours=[...new Set(S.data.rounds.filter(r=>r.kind==='tournament').map(r=>normTour(r.tour)).filter(Boolean))].sort();
-  return seg+`<section class="card tempocard" onclick="openImport()"><div style="font-size:30px">🤖</div><div style="flex:1"><b>${t('impBtn')}</b><div class="small muted">${t('impSub')}</div></div><span class="muted" style="font-size:22px">›</span></section>
-  <button class="addbtn" onclick="openForm('rounds')">${t('addR')}</button>
-  <section class="card"><div class="rfbar">
+  return `<section class="card"><div class="rfbar">
    <div><label for="rfQ">${t('srch')}</label><input class="in" id="rfQ" type="search" value="${esc(f.q)}" placeholder="${t('rfSearch')}" oninput="S.rf.q=this.value;drawRList()"></div>
    <div class="seg" style="margin:0">${[['',t('rfAll')],['practice',t('practiceRound')],['tournament',t('tournament')]].map(([v,l])=>`<button class="${f.kind===v?'on':''}" onclick="S.rf.kind='${v}';render()">${l}</button>`).join('')}</div>
    <div class="row"><div class="fl"><label for="rfC">${t('course')}</label><select class="in" id="rfC" onchange="S.rf.course=this.value;drawRList()"><option value="">${t('rfCourseAll')}</option>${courses.map(x=>`<option ${f.course===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div></div>
    <div class="row"><div class="fl"><label for="rfF">${t('rfFrom')}</label><input class="in" id="rfF" type="date" value="${f.from}" onchange="S.rf.from=this.value;drawRList()"></div><div class="fl"><label for="rfTo">${t('rfTo')}</label><input class="in" id="rfTo" type="date" value="${f.to}" onchange="S.rf.to=this.value;drawRList()"></div></div>
   </div><div id="rCount" class="small muted" style="margin-bottom:4px"></div><div id="rList">${rListHtml()}</div></section>`;
+}
+function vRounds(){return S.role==='kid'?vKidRounds():vParentRounds()}
+function vParentRounds(){
+  const tab=S.rTab||'events';
+  const seg=`<div class="seg" role="tablist">${[['events',t('segEvents')],['list',t('segAll')],['stats',t('segStats')]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" onclick="S.rTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  if(tab==='stats')return seg+trendCard()+shotStatsCard(S.cmp);
+  if(tab==='events'){const gs=tourGroups();
+    return seg+(gs.length?gs.map(evGroupCard).join(''):`<section class="card"><div class="empty">${t('evGroupNo')}</div></section>`)}
+  return seg+`<section class="card tempocard" onclick="openImport()"><div style="font-size:30px">🤖</div><div style="flex:1"><b>${t('impBtn')}</b><div class="small muted">${t('impSub')}</div></div><span class="muted" style="font-size:22px">›</span></section>
+  <button class="addbtn" onclick="openForm('rounds')">${t('addR')}</button>`+roundFilterBar();
+}
+/* ===== 라이언: 기록 ===== */
+function vKidRounds(){
+  const mode=S.kTab==='practice'?'practice':'rounds';
+  const seg=`<div class="seg" role="tablist">${[['rounds',t('rounds')],['practice',t('practice')]].map(([k,l])=>`<button role="tab" aria-selected="${mode===k}" class="${mode===k?'on':''}" onclick="S.kTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  const adds=`<div class="qadds"><button class="addbtn" onclick="openForm('rounds')">⛳ ${t('addR')}</button><button class="addbtn sec" onclick="openForm('practice')">🏌️ ${t('addP')}</button></div>`;
+  if(mode==='practice')return seg+adds+listOnly('practice');
+  const f=S.rf||(S.rf={q:'',kind:'',tour:'',course:'',from:'',to:''});
+  const act=f.q||f.kind||f.tour||f.course||f.from||f.to,list=rFiltered();
+  return seg+adds+`<div class="row between" style="margin-bottom:8px"><span class="small muted">${act?t('rfCount',{a:S.data.rounds.length,b:list.length})+' · <a href="#" onclick="S.rf={q:\'\',kind:\'\',tour:\'\',course:\'\',from:\'\',to:\'\'};render();return false">'+t('rfReset')+'</a>':''}</span><button class="chip" onclick="S.kf=!S.kf;render()">🔎 ${t('filter')} ${S.kf?'▲':'▼'}</button></div>`+
+   (S.kf?roundFilterBar():`<section class="card">${list.length?list.map(r=>rowHtml('rounds',r)).join(''):`<div class="empty">${t('none')}</div>`}</section>`);
+}
+/* ===== 라이언: 일정 (이번 주 + 다가오는 티타임·레슨) ===== */
+function vKidCal(){
+  const ws=weekStart(new Date()),we=addDays(ws,6),a=ymd(ws),b=ymd(we);
+  const evs=allEvents().filter(e=>e.kind==='tournament'||e.kind==='lesson');
+  const wk=evs.filter(e=>evEnd(e)>=a&&e.date<=b);
+  const later=evs.filter(e=>e.date>b&&e.date<=ymd(addDays(new Date(),56))).slice(0,8);
+  return `<section class="card"><h3>📅 ${t('thisWeek')}<small>${fmtS(ws)} – ${fmtS(we)}</small></h3>${wk.length?wk.map(e=>evRow(e,true)).join(''):`<div class="small muted">${t('kidCalNone')}</div>`}</section>
+  <section class="card"><h3>🗓 ${t('kidCalNext')}</h3>${later.length?later.map(e=>evRow(e,true)).join(''):`<div class="small muted">${t('kidCalNoNext')}</div>`}</section>`;
+}
+/* ----- AI 제안 → 이번 주·다음 주 연습 플랜(events kind:'plan') ----- */
+function planItemsFrom(a){
+  const r=(a&&a.result)||{};
+  const items=((r.plan&&r.plan.items)||[]).filter(i=>i&&CC[i.cat]).map(i=>({cat:i.cat,minutes:+i.minutes||0,task:L(i.task)||'',day:i.day||''}));
+  if(items.length)return items;
+  const out=[];
+  (r.gaps||[]).forEach(g=>(g.drills||[]).forEach(d=>{if(CC[g.area])out.push({cat:g.area,minutes:20,task:L(d.name)||L(g.title)||'',day:''})}));
+  return out;
+}
+function dayIdx(v){
+  const s=String(v||'').trim().slice(0,3).toLowerCase();if(!s)return -1;
+  return DAYN.findIndex(x=>x.toLowerCase()===s);
+}
+function wdIdx(k){return (pd(k).getDay()+6)%7}
+function reflectBtn(a){return `<button class="addbtn" style="margin:0" onclick="reflectPlan('${ID_RE.test(String(a&&a.id||''))?a.id:''}')">${t('reflectBtn')}</button>`}
+async function reflectPlan(id){
+  const a=S.analyses.find(x=>x.id===id)||latestFull();
+  const items=planItemsFrom(a);
+  if(!items.length){toast(t('reflectNone'));return}
+  const days=[],end=ymd(addDays(weekStart(new Date()),13));
+  for(let d=new Date();ymd(d)<=end;d=addDays(d,1)){const k=ymd(d);if(!offDay(k))days.push(k)}
+  if(!days.length){toast(t('reflectNone'));return}
+  if(!confirm(t('reflectConfirm')))return;
+  const byDay={},hasDay=items.some(i=>dayIdx(i.day)>=0);let spare=0;
+  items.forEach((i,n)=>{
+    let k='';const di=dayIdx(i.day);
+    if(hasDay&&di>=0)k=days.find(x=>wdIdx(x)===di)||'';
+    if(!k){if(hasDay){while(spare<days.length&&byDay[days[spare]])spare++;k=days[Math.min(spare,days.length-1)];spare++}else k=days[n%days.length]}
+    (byDay[k]=byDay[k]||[]).push({cat:i.cat,minutes:i.minutes,task:i.task||''});
+  });
+  let n=0;
+  for(const k of Object.keys(byDay)){
+    const ev={id:'pl'+k.replace(/-/g,''),kind:'plan',date:k,title:'',notes:'',src:'ai',planId:a.id,items:byDay[k]};
+    for(const o of allEvents().filter(e=>e.kind==='plan'&&e.date===k&&!e.ext&&e.id!==ev.id))await removeLocal('events',o.id,{gcalId:o.gcalId||''});
+    await saveLocal('events',ev);n++;
+  }
+  toast(t('reflectDone',{n}));
+  render();sync();
 }
 function rFiltered(){
   const f=S.rf||{},q=nrm(f.q);
@@ -1792,6 +2033,7 @@ function vAnalysis(){
     const pi=(r.plan&&r.plan.items)||[];
     if(pi.length){const tot=pi.reduce((s,i)=>s+(+i.minutes||0),0),mx=Math.max(1,...pi.map(i=>+i.minutes||0));
       h+=`<section class="card"><h3>📅 ${t('plan')}<small>${t('totalPlan',{m:fmtMin(tot)})}</small></h3>${pi.map(i=>`<div class="planrow"><span><i class="dot" style="background:${CC[i.cat]||'#999'}"></i>${t('c_'+i.cat)}</span><div class="track"><i style="width:${(+i.minutes||0)/mx*100}%;background:${CC[i.cat]||'#999'}"></i></div><span class="val">${fmtMin(i.minutes)}</span></div>${(i.task||i.day)?`<div class="plantask">${i.day?'<b>'+dayName(i.day)+'</b> · ':''}${esc(L(i.task))}</div>`:''}`).join('')}</section>`}
+    if(pi.length||(r.gaps||[]).some(g=>(g.drills||[]).length))h+=`<div style="margin:0 0 12px">${reflectBtn(full)}</div>`;
     if(r.homework)h+=`<section class="card"><h3>🎓 ${t('hwCheck')}</h3><div>${esc(L(r.homework))}</div></section>`;
   }
   if(hlRec){const hs=hlRec.result.highlights;
@@ -1944,7 +2186,8 @@ function upcomingCard(){
   return `<section class="card"><h3>📅 ${t('upcoming')}</h3>${l.map(e=>evRow(e,true)).join('')}<div class="small up" style="cursor:pointer;margin-top:6px" onclick="go('cal')">${t('seeCal')}</div></section>`;
 }
 function logsOn(date){return [...S.data.practice.filter(r=>r.date===date).map(r=>({type:'practice',r})),...S.data.rounds.filter(r=>r.date===date).map(r=>({type:'rounds',r})),...S.data.lessons.filter(r=>r.date===date).map(r=>({type:'lessons',r}))]}
-function vCal(){
+function vCal(){return S.role==='kid'?vKidCal():vParentCal()}
+function vParentCal(){
   const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth()+S.calM,1),sel=S.calSel||today();
   const gs=addDays(m0,-m0.getDay()),evs=allEvents(),byD={}; /* 일요일 시작 */ evs.forEach(e=>{let d=pd(e.date);const z=evEnd(e);for(let i=0;i<14&&ymd(d)<=z;i++,d=addDays(d,1))(byD[ymd(d)]=byD[ymd(d)]||[]).push(e)});
   const logged=new Set([...S.data.practice,...S.data.rounds,...S.data.lessons].map(r=>r.date));
@@ -1958,7 +2201,8 @@ function vCal(){
   }
   const dayEv=byD[sel]||[],dayLog=logsOn(sel);
   const upAll=evs.filter(e=>e.kind!=='plan'&&(e.date>today()||(e.date<=today()&&evEnd(e)>=today()&&e.date!==sel))),up=S.upAll?upAll:upAll.slice(0,6);
-  return `<button class="addbtn" onclick="openEventForm(null,'${sel}')">${t('calAdd')} · ${fmtS(pd(sel))}</button>
+  const rp=S.role==='parent'?`<section class="card tempocard" onclick="go('report')"><div style="font-size:26px">📄</div><div style="flex:1"><b>${t('calReport')}</b><div class="small muted">${t('calReportSub')}</div></div><span class="muted" style="font-size:22px">›</span></section>`:'';
+  return rp+`<button class="addbtn" onclick="openEventForm(null,'${sel}')">${t('calAdd')} · ${fmtS(pd(sel))}</button>
   <section class="card"><div class="calhd"><button class="icon" onclick="calNav(-1)">‹</button><b>${title}</b><button class="icon" onclick="calNav(1)">›</button></div>
    <div class="calgrid">${[t('days')[6],...t('days').slice(0,6)].map(x=>`<div class="dn">${x}</div>`).join('')}${cells}</div>
    <div class="calleg">${['tournament','lesson','practice','plan'].map(k=>`<span><i class="dot" style="background:${EK[k].col}"></i>${t('k_'+k)}</span>`).join('')}<span><b class="up">✓</b> ${t('calLegLog')}</span></div>
