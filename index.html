@@ -417,6 +417,10 @@ button.kidnote{display:block;width:100%;border:0;background:transparent;cursor:p
 .pvsum span{font-size:11px;color:var(--sub)}
 .oneline{font-size:13.5px;line-height:1.5}
 .oneline b{color:var(--g)}
+/* 성적·AI > 🤖 AI: 4개 세그먼트 아래 AI 화면의 분석|질문은 보조 칩으로 */
+.aisub .seg{background:transparent;padding:0;gap:8px;margin-bottom:10px}
+.aisub .seg button{background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12.5px;padding:7px 6px}
+.aisub .seg button.on{background:var(--g2);color:var(--g);border-color:transparent;box-shadow:none}
 </style>
 </head>
 <body>
@@ -613,8 +617,8 @@ allDay:'All day',calLegLog:'Logged',gcalErrMsg:'Google Calendar save failed (sav
 };
 /* 안 B: 역할별 화면 문구 */
 Object.assign(T.ko,{
-navToday:'오늘',navLog:'기록',navScores:'성적',navCal:'일정',
-segVol:'연습 & 주간량',segLessons:'레슨 & 숙제',segEvents:'대회별 묶음',segAll:'전체 라운드',segStats:'통계',
+navToday:'오늘',navLog:'기록',navScores:'성적·AI',navCal:'일정',
+segVol:'연습 & 주간량',segLessons:'레슨 & 숙제',segEvents:'대회별 묶음',segAll:'전체 라운드',segStats:'통계',segAI:'AI',
 filter:'필터',weekVol:'이번 주 연습',
 phToday:'라이언 오늘',phTodayLine:'연습 {p} · 숙제 {h} · 연속 {s}일',phNoHw:'숙제 없음',phMissions:'미션 {a}/{b}',
 phLastTour:'최근 대회 결과',phNoTour:'아직 대회 결과가 없어요',phAIFocus:'이번 주 AI 코치 제안',
@@ -625,8 +629,8 @@ kidCalNone:'이번 주는 티타임·레슨이 없어요',kidCalNext:'다가오�
 reflectBtn:'📅 다음 주 연습 플랜으로 반영',reflectDone:'연습 플랜 {n}일치를 라이언 화면에 넣었어요',reflectNone:'반영할 연습 플랜이 없어요',reflectConfirm:'AI 제안을 이번 주·다음 주 연습 플랜으로 넣을까요? 그 날짜의 AI 플랜은 새 내용으로 바뀌어요.'
 });
 Object.assign(T.en,{
-navToday:'Today',navLog:'Log',navScores:'Scores',navCal:'Schedule',
-segVol:'Practice & volume',segLessons:'Lessons & homework',segEvents:'By event',segAll:'All rounds',segStats:'Stats',
+navToday:'Today',navLog:'Log',navScores:'Scores · AI',navCal:'Schedule',
+segVol:'Practice & volume',segLessons:'Lessons & homework',segEvents:'By event',segAll:'All rounds',segStats:'Stats',segAI:'AI',
 filter:'Filter',weekVol:'Practice this week',
 phToday:'Ryan today',phTodayLine:'Practice {p} · Homework {h} · Streak {s} days',phNoHw:'No homework',phMissions:'Missions {a}/{b}',
 phLastTour:'Latest tournament',phNoTour:'No tournament results yet',phAIFocus:"This week's AI coach focus",
@@ -968,20 +972,24 @@ function render(){setTimeout(()=>a11y(document),0);
   renderHdr();
   const tabs=navTabs();
   if(S.tab!=='report'&&!tabs.some(x=>x[0]===S.tab))S.tab='home';
-  document.getElementById('nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${S.tab===k?'on':''}" onclick="go('${k}')"><i>${i}</i>${l}${k==='coach'&&newAI()&&S.tab!=='coach'?'<span class="nd"></span>':''}</button>`).join('');
+  document.getElementById('nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${S.tab===k?'on':''}" onclick="go('${k}')"><i>${i}</i>${l}${k==='rounds'&&S.role!=='kid'&&newAI()&&!(S.tab==='rounds'&&S.rTab==='ai')?'<span class="nd"></span>':''}</button>`).join('');
   const v={home:vHome,cal:vCal,practice:vPractice,rounds:vRounds,lessons:vLessons,coach:vCoach,report:vReport}[S.tab];
   document.getElementById('main').innerHTML=(online()?'':`<div class="offbar">📴 ${t('offBar')}</div>`)+v();
-  if(S.tab==='coach'&&S.analyses[0])ls('seenAI',S.analyses[0].id);
+  if(inCoach()&&S.analyses[0])ls('seenAI',S.analyses[0].id);
   hydrate(document.getElementById('main'));
   if(S.role==='kid'&&!todayQ()&&!S._qmk&&ls('lastSync')&&!S.syncing&&!offDay(today())){S._qmk=true;ensureToday().then(()=>{S._qmk=false;if(S.tab==='home')render()})}
   if(S.role==='kid'&&!document.getElementById('sheetBg').classList.contains('open')&&!document.querySelector('.celebrate'))checkAuto();
   if(keep){const i=document.getElementById('askIn');if(i){i.focus();try{i.setSelectionRange(keep.s,keep.e)}catch(e){}}}
-  if(S.chatScroll&&S.tab==='coach'&&S.coachTab==='ask'){S.chatScroll=false;requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}
+  if(S.chatScroll&&inCoach()&&S.coachTab==='ask'){S.chatScroll=false;requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}
 }
 /* 하단 탭: 라이언(3) · 엄마(5) */
 function navTabs(){return S.role==='kid'
   ?[['home','🏠',t('navToday')],['rounds','⛳',t('navLog')],['cal','📅',t('navCal')]]
-  :[['home','🏠',t('home')],['cal','📅',t('navCal')],['rounds','⛳',t('navScores')],['practice','🏌️',t('practice')],['coach','🤖',t('coach')]]}
+  :[['home','🏠',t('home')],['cal','📅',t('navCal')],['rounds','⛳',t('navScores')],['practice','🏌️',t('practice')],['lessons','🎓',t('lessons')]]}
+/* AI 코치 화면(분석·질문)이 지금 보이는 중인가: 성적·AI 탭의 🤖 AI 세그먼트 */
+function inCoach(){return S.tab==='coach'||(S.tab==='rounds'&&S.rTab==='ai')}
+/* AI 코치 화면으로 바로 이동 (홈 AI 카드·플래그 카드) */
+function goCoach(sub){S.rTab='ai';if(sub)S.coachTab=sub;go('rounds')}
 function go(k){S.tab=k;window.scrollTo(0,0);render()}
 function setLang(l){S.lang=l||(S.lang==='ko'?'en':'ko');ls('lang',S.lang);if(SHEET==='settings'&&document.getElementById('sheetBg').classList.contains('open')){renderHdr();openSettings();render()}else render()}
 
@@ -1029,11 +1037,11 @@ function vParentHome(){
   const hwTxt=hw?hw.done+'/'+hw.plan:(q?t('phMissions',{a:(q.items||[]).filter(x=>x.done).length,b:(q.items||[]).length}):t('phNoHw'));
   const stk=streakNow();
   const g=tourGroups()[0]||null;
-  return `${pw}${fl.length?`<section class="card flagcard tempocard" onclick="S.tab='coach';S.coachTab='ask';S.chatScroll=true;render()"><div style="font-size:26px">🚩</div><div style="flex:1"><b>${t('flagN',{n:fl.length})}</b><div class="small muted">${t('flagSub')}</div></div></section>`:''}${aiTeaser()}
+  return `${pw}${fl.length?`<section class="card flagcard tempocard" onclick="goCoach('ask');S.chatScroll=true;render()"><div style="font-size:26px">🚩</div><div style="flex:1"><b>${t('flagN',{n:fl.length})}</b><div class="small muted">${t('flagSub')}</div></div></section>`:''}${aiTeaser()}
   <section class="card"><h3>📅 ${t('upcoming')}<small>${t('upCnt',{n:nextAll.length})}</small></h3>${next.length?next.map(e=>evRow(e,true)).join(''):`<div class="small muted">${t('noNext')}</div>`}<div class="small up" style="cursor:pointer;margin-top:6px" onclick="go('cal')">${nextAll.length>3?t('moreN',{n:nextAll.length-3}):t('seeCal')}</div></section>
   <section class="card tempocard" onclick="go('practice')"><div style="font-size:26px">⛳</div><div style="flex:1;min-width:0"><b>${t('phToday')}</b><div class="oneline">${t('phTodayLine',{p:fmtMin(mins),h:hwTxt,s:stk})}</div></div><span class="muted" style="font-size:22px">›</span></section>
   <section class="card" ${g?'style="cursor:pointer" onclick="S.rTab=\'events\';go(\'rounds\')"':''}><h3>🏆 ${t('phLastTour')}</h3>${g?evGroupSummary(g):`<div class="small muted">${t('phNoTour')}</div>`}</section>
-  <section class="card tempocard" onclick="go('coach')"><div style="font-size:26px">🎯</div><div style="flex:1;min-width:0"><b>${t('phAIFocus')}</b>${hg?`<div class="small">🎓 ${hg}</div>`:''}<div class="small ${focus||hg?'':'muted'}">${focus?'🤖 '+esc(focus):hg?'':t('focusNone')}</div>${gap&&gap.title?`<div class="small muted">🚀 ${esc(L(gap.title))}</div>`:''}</div><span class="muted" style="font-size:22px">›</span></section>
+  <section class="card tempocard" onclick="goCoach()"><div style="font-size:26px">🎯</div><div style="flex:1;min-width:0"><b>${t('phAIFocus')}</b>${hg?`<div class="small">🎓 ${hg}</div>`:''}<div class="small ${focus||hg?'':'muted'}">${focus?'🤖 '+esc(focus):hg?'':t('focusNone')}</div>${gap&&gap.title?`<div class="small muted">🚀 ${esc(L(gap.title))}</div>`:''}</div><span class="muted" style="font-size:22px">›</span></section>
 `;
 }
 
@@ -1120,7 +1128,7 @@ function aiTeaser(){
   if(!newAI())return '';
   const a=S.analyses[0],r=a.result||{};
   const txt=a.kind==='highlight'?((r.highlights||[])[0]?L(r.highlights[0].title):t('hlA')):L(r.headline);
-  return `<section class="card teaser" onclick="go('coach')"><div class="em">🤖</div><div style="flex:1;min-width:0"><b>${t('newAI')}</b><div class="small muted">${esc(txt)}</div><div class="small up">${t('seeAI')}</div></div></section>`;
+  return `<section class="card teaser" onclick="goCoach()"><div class="em">🤖</div><div style="flex:1;min-width:0"><b>${t('newAI')}</b><div class="small muted">${esc(txt)}</div><div class="small up">${t('seeAI')}</div></div></section>`;
 }
 function latestFull(){return S.analyses.find(a=>a.kind==='full'&&a.result)}
 function planCard(ct){
@@ -1387,12 +1395,9 @@ function listOnly(type){
   const l=S.data[type].slice().sort(byDateDesc);
   return `<section class="card">${l.length?l.map(r=>rowHtml(type,r)).join(''):`<div class="empty">${t('none')}</div>`}</section>`;
 }
-/* ===== 엄마: 연습 (연습 & 주간량 / 레슨 & 숙제) ===== */
+/* ===== 엄마: 연습 (연습량 · 템포 · 연습 기록) ===== */
 function vPractice(){
-  const pm=S.pTab||'vol';
-  const seg=`<div class="seg" role="tablist">${[['vol',t('segVol')],['lessons',t('segLessons')]].map(([k,l])=>`<button role="tab" aria-selected="${pm===k}" class="${pm===k?'on':''}" onclick="S.pTab='${k}';render()">${l}</button>`).join('')}</div>`;
-  if(pm==='lessons')return seg+hwCard()+`<button class="addbtn" onclick="openForm('lessons')">${t('addL')}</button>`+listOnly('lessons');
-  return seg+weekVolCard()+`<section class="card tempocard" onclick="openTempo()"><div style="font-size:30px">🎵</div><div style="flex:1"><b>${t('tempo')}</b><div class="small muted">${t('tempoSub')}</div></div><span class="muted" style="font-size:22px">›</span></section>
+  return weekVolCard()+`<section class="card tempocard" onclick="openTempo()"><div style="font-size:30px">🎵</div><div style="flex:1"><b>${t('tempo')}</b><div class="small muted">${t('tempoSub')}</div></div><span class="muted" style="font-size:22px">›</span></section>
   <button class="addbtn" onclick="openForm('practice')">${t('addP')}</button>`+listOnly('practice');
 }
 /* ===== 대회별 묶음: eventId 또는 같은 대회명 + 연속 날짜 ===== */
@@ -1448,7 +1453,8 @@ function roundFilterBar(){
 function vRounds(){return S.role==='kid'?vKidRounds():vParentRounds()}
 function vParentRounds(){
   const tab=S.rTab||'events';
-  const seg=`<div class="seg" role="tablist">${[['events',t('segEvents')],['list',t('segAll')],['stats',t('segStats')]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" onclick="S.rTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  const seg=`<div class="seg" role="tablist">${[['events',t('segEvents')],['list',t('segAll')],['stats',t('segStats')],['ai','🤖 '+t('segAI')]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" onclick="S.rTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  if(tab==='ai')return seg+`<div class="aisub">${vCoach()}</div>`;
   if(tab==='stats')return seg+trendCard()+shotStatsCard(S.cmp);
   if(tab==='events'){const gs=tourGroups();
     return seg+(gs.length?gs.map(evGroupCard).join(''):`<section class="card"><div class="empty">${t('evGroupNo')}</div></section>`)}
@@ -2860,7 +2866,7 @@ async function sendAsks(manual){
       const r=await call('ask',{id:it.id,q:it.q,frames:it.frames||[],thumb:it.thumbLocal?it.thumbLocal.split(',')[1]:'',view:it.view||'',club:it.club||'',by:it.by,history:hist},330000);
       const cur=(await idb.get('kv','chatPend'))||[];await idb.put('kv','chatPend',cur.filter(x=>x.id!==it.id));
       const ch=((await idb.get('kv','chats'))||[]).filter(x=>x.id!==r.id);ch.push(r);await idb.put('kv','chats',ch);S.chats=ch;
-      if(S.tab==='coach'&&S.coachTab==='ask')S.chatScroll=true;else toast('💬 '+t('askAnswered'));
+      if(inCoach()&&S.coachTab==='ask')S.chatScroll=true;else toast('💬 '+t('askAnswered'));
     }catch(e){
       const m=String(e&&e.message||e);if(m==='network'||m==='timeout'||m==='BUSY'||m==='AUTH'||m==='LOCKED')throw e;
       const cur=(await idb.get('kv','chatPend'))||[];const x=cur.find(y=>y.id===it.id);
