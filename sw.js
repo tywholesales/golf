@@ -1,5 +1,5 @@
 // Ryan Golf Log — 오프라인용 서비스 워커
-const CACHE = 'rgl-v8.17';
+const CACHE = 'rgl-v8.18';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './qr.js'];
 
 self.addEventListener('install', e => {
@@ -19,7 +19,8 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => {
       const cached = await caches.match('./index.html');
       const net = fetch(req).then(r => {
-        if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); }
+        // 앱 화면 주소일 때만 저장 (그림 주소를 열어도 앱이 그림으로 바뀌지 않게)
+        if (r.ok && /\/(index\.html)?$/.test(url.pathname)) { const cp = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); }
         return r;
       });
       if (!cached) return net;
